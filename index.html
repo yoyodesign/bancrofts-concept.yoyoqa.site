@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bancroft's School – Homepage concept</title>
+<meta name="description" content="An independent, co-educational day school for ages 7 to 18 in Woodford Green, North East London.">
+<!-- Adobe Fonts kit: Minion Pro (serif) and Proxima Nova (sans) -->
+<link rel="stylesheet" href="https://use.typekit.net/abe8zlk.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<!-- .reveal: hides things until js/site.js reveals them (only when JS runs, so nothing stays
+     hidden without it). .reduce-motion: set here, before anything draws, from the footer's
+     "Reduce site motion" choice (saved in this browser) or else the device setting. -->
+<script>
+  (function () {
+    var root = document.documentElement, saved = null;
+    root.classList.add("reveal");
+    try { saved = localStorage.getItem("bancrofts-reduce-motion"); } catch (e) {}
+    var reduce = saved ? saved === "on" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) root.classList.add("reduce-motion");
+  })();
+</script>
+<link rel="stylesheet" href="css/site.css?v=64">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============================================================ Header -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <button type="button" class="nav-link menu-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="trim">Menu</span>
+    </button>
+
+    <a class="logo" href="index.html" aria-label="Bancroft's School home">
+      <img class="logo__crest" src="images/crest.svg" alt="" width="40" height="29">
+      <img class="logo__wordmark" src="images/logo-strapline.svg" alt="" width="110" height="29">
+      <!-- Oats version, shown while the menu is open -->
+      <img class="logo__wordmark logo__wordmark--light" src="images/logo-strapline-oats.svg" alt="" width="110" height="29">
+    </a>
+
+    <!-- Desktop: boxed button. Mobile: plain text link (see .visit-link in CSS). -->
+    <a class="btn visit-btn" href="#visit"><span>Visit us</span></a>
+    <a class="nav-link visit-link" href="#visit"><span class="trim">Visit us</span></a>
+  </div>
+</header>
+
+<!-- ============================================================ Menu (full-screen)
+     Opened by the Menu button in the header. Static for now: no reveal animation yet.
+     Desktop (1024+): section list on the left, the chosen section's pages in the middle,
+     a feature card on the right (1280+). Smaller screens: the pages replace the list,
+     with a Back button. Behaviour is in js/site.js. -->
+<div class="menu" id="site-menu" hidden data-lenis-prevent>
+  <div class="menu__inner">
+    <nav class="menu__nav" aria-label="Main">
+      <ul class="menu__primary" role="list">
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-admissions">Admissions<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-prep">7+ Prep<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-senior">11+ Senior<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-sixth-form">16+ Sixth Form<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-parents">Parents &amp; Community<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+        <li><a class="menu__link" href="#">News</a></li>
+        <li><button type="button" class="menu__link" aria-expanded="false" aria-controls="menu-about">About<img class="menu__arrow" src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button></li>
+      </ul>
+      <span class="menu__rule" aria-hidden="true"></span>
+      <ul class="menu__utility" role="list">
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Parent Hub</a></li>
+        <li><a href="#">Pupils</a></li>
+        <li><a href="#">Staff</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu__subs">
+      <div class="menu__sub" id="menu-admissions" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="#">Admissions Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="Admissions">
+          <li><a href="#">Joining at 7+</a></li>
+          <li><a href="#">Joining at 11+</a></li>
+          <li><a href="#">Joining at 16+</a></li>
+          <li><a href="#">Visit Us</a></li>
+          <li><a href="#">Register Online</a></li>
+          <li><a href="#">Fees</a></li>
+          <li><a href="#">Scholarships &amp; Awards</a></li>
+          <li><a href="#">Bursaries</a></li>
+          <li><a href="#">Admissions FAQs</a></li>
+        </ul>
+      </div>
+      <div class="menu__sub" id="menu-prep" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="#">7+ Prep Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="7+ Prep">
+          <li><a href="#">Why Bancroft’s Prep</a></li>
+          <li><a href="#">Prep School Life</a></li>
+          <li><a href="#">Academic Life</a></li>
+          <li><a href="#">Beyond the Classroom</a></li>
+          <li><a href="#">Pastoral Care</a></li>
+          <li><a href="#">Learning Support</a></li>
+          <li><a href="#">Meet the Staff</a></li>
+        </ul>
+      </div>
+      <div class="menu__sub" id="menu-senior" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="senior.html">11+ Senior Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="11+ Senior">
+          <li><a href="#">Why Bancroft’s</a></li>
+          <li><a href="#">Senior School Life</a></li>
+          <li><a href="#">Academic Life</a></li>
+          <li><a href="#">Beyond the Classroom</a></li>
+          <li><a href="#">Pastoral Care</a></li>
+          <li><a href="#">Learning Support</a></li>
+          <li><a href="#">Results &amp; Destinations</a></li>
+        </ul>
+      </div>
+      <div class="menu__sub" id="menu-sixth-form" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="#">16+ Sixth Form Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="16+ Sixth Form">
+          <li><a href="#">Why Bancroft’s Sixth Form</a></li>
+          <li><a href="#">Sixth Form Life</a></li>
+          <li><a href="#">Academic Life</a></li>
+          <li><a href="#">Beyond the Classroom</a></li>
+          <li><a href="#">Pastoral Care</a></li>
+          <li><a href="#">Learning Support</a></li>
+          <li><a href="#">Results &amp; Destinations</a></li>
+          <li><a href="#">Preparing for Life Beyond Bancroft’s</a></li>
+        </ul>
+      </div>
+      <div class="menu__sub" id="menu-parents" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="#">Parents &amp; Community Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="Parents &amp; Community">
+          <li><a href="#">Community &amp; Partnerships</a></li>
+          <li><a href="#">Term Dates</a></li>
+          <li><a href="#">Weekly Menu</a></li>
+          <li><a href="#">Getting to Bancroft’s</a></li>
+          <li><a href="#">Uniform</a></li>
+        </ul>
+      </div>
+      <div class="menu__sub" id="menu-about" hidden>
+        <button type="button" class="menu__back"><span class="trim">Back</span></button>
+        <span class="menu__rule menu__rule--back" aria-hidden="true"></span>
+        <a class="menu__overview" href="#">About Overview</a>
+        <span class="menu__rule" aria-hidden="true"></span>
+        <ul class="menu__pages" role="list" aria-label="About">
+          <li><a href="#">Welcome from the Head</a></li>
+          <li><a href="#">What We Stand For</a></li>
+          <li><a href="#">Results &amp; Destinations</a></li>
+          <li><a href="#">Awards &amp; Recognition</a></li>
+          <li><a href="#">Our History</a></li>
+          <li><a href="#">Our Grounds &amp; Facilities</a></li>
+          <li><a href="#">Leadership &amp; Governance</a></li>
+          <li><a href="#">Our Family of Schools</a></li>
+          <li><a href="#">Working at Bancroft’s</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="menu-card" aria-label="Featured">
+      <a class="menu-card__media" href="#" aria-label="Watch: Get to know Alex">
+        <img src="images/head-video.jpg" alt="" width="1024" height="654" loading="lazy">
+        <img class="menu-card__play" src="images/icons/play.svg" alt="" width="40" height="40">
+      </a>
+      <div class="menu-card__body">
+        <div class="menu-card__text">
+          <p class="t-h5">Get to know Alex</p>
+          <p class="t-small">An introduction to Bancroft’s from our Head, in his own words.</p>
+        </div>
+        <a class="btn" href="#"><span>Read the Head’s welcome</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================================================ Hero / scroll story
+       The fly-through, in one pinned hero:
+         1. Tower + intro → scrolling zooms into the gatehouse arch
+         2. Six illustrations crossfade in order (archway → quad → … → the whole site)
+         3. The last one fades back under the Oats veil and the entry points play in.
+       .story gives the scroll distance; .hero sticks while js/site.js sets the fades.
+       Without JS the hero simply shows Scene 3 over the last illustration. -->
+  <div class="story" data-story>
+  <section class="hero" aria-labelledby="hero-lead-title" data-animate="hero">
+    <!-- Fly-through frames, in order. Only the last loads with the page (it's the no-JS
+         fallback); js/site.js loads the rest from data-src once the page has loaded. -->
+    <div class="hero__backdrop" aria-hidden="true">
+      <img class="hero__frame" data-src="images/story/frame-2.webp?v=2" alt="" width="1600" height="900">
+      <img class="hero__frame" data-src="images/story/frame-3.webp?v=2" alt="" width="1600" height="900">
+      <img class="hero__frame" data-src="images/story/frame-4.webp?v=2" alt="" width="1600" height="900">
+      <img class="hero__frame" data-src="images/story/frame-5.webp?v=2" alt="" width="1600" height="900">
+      <img class="hero__frame" data-src="images/story/frame-6.webp?v=2" alt="" width="1600" height="900">
+      <img class="hero__frame" src="images/story/frame-7.webp?v=2" alt="" width="1600" height="787">
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <!-- Scene 1: tower + intro -->
+    <div class="hero__tower" aria-hidden="true">
+      <!-- Watercolour paints itself in once on load, then holds on the finished tower.
+           The still image is shown instead with reduced motion. Multiply (on .hero__tower)
+           drops the video's white paper into the Oats. -->
+      <video class="hero__tower-video" src="images/Bancrofts-Watercolour-Reveal-V2.mp4"
+             width="1440" height="958" autoplay muted playsinline preload="auto"></video>
+      <img class="hero__tower-still" src="images/hero-tower.jpg" alt="" width="1537" height="1023">
+    </div>
+    <div class="hero__lead">
+      <div class="stack stack--center">
+        <h1 id="hero-lead-title" class="t-h1" data-split="load" data-split-delay="150">A <em>London</em> school<br> where children grow</h1>
+        <p class="t-body hero__lead-intro">Academic strength, warmth and community since 1737.</p>
+      </div>
+      <span class="rule rule--short" aria-hidden="true"></span>
+      <p class="t-eyebrow scroll-cue" data-roll>Scroll to discover</p>
+    </div>
+
+    <!-- Scene 3: entry points. Plays in once the Oats veil is fully on (js/site.js adds
+         .is-revealed to the heading, text and buttons), rather than following the scroll. -->
+    <div class="hero__content" data-story-reveal>
+      <div class="stack stack--center">
+        <h2 id="hero-title" class="t-h2" data-split="story">Where will your <em>journey</em> begin?</h2>
+        <p class="t-body hero__intro" data-fade data-fade-delay="500">Three entry points, one community from 7 to 18.</p>
+      </div>
+      <span class="rule rule--short" aria-hidden="true" data-fade data-fade-delay="650"></span>
+      <ul class="entry-points" role="list">
+        <li>
+          <a class="entry" href="#" data-open>
+            <span class="entry__inner">
+              <span class="entry__title t-h5">7+ Prep</span>
+              <span class="entry__meta t-eyebrow">Ages 7 to 11</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="senior.html" data-open>
+            <span class="entry__inner">
+              <span class="entry__title t-h5">11+ Senior</span>
+              <span class="entry__meta t-eyebrow">Ages 11 to 16</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="#" data-open>
+            <span class="entry__inner">
+              <span class="entry__title t-h5">16+ Sixth Form</span>
+              <span class="entry__meta t-eyebrow">The final two years</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============================================================ Intro (rich text) -->
+  <section class="section intro container" data-animate>
+    <p class="t-h2">An independent, co-educational day school for ages 7 to 18 in Woodford Green, North East London. On the edge of Epping Forest, within easy reach of the City, Bancroft's combines academic ambition with a genuinely warm community.</p>
+    <a class="btn" href="#"><span>Getting to Bancroft's</span></a>
+  </section>
+
+  <!-- ============================================================ Media (two overlapping photos) -->
+  <section class="section container" aria-label="Life at the school in pictures" data-animate>
+    <div class="media-pair">
+      <figure class="media-pair__main" data-reveal data-reveal-line="0.25" data-parallax>
+        <img src="images/media-main.jpg" alt="A smiling teacher during a house performing arts competition" loading="lazy" width="2000" height="1332">
+      </figure>
+      <figure class="media-pair__small" data-reveal data-reveal-delay="250" data-parallax>
+        <img src="images/media-small.jpg" alt="A music teacher encouraging a pupil at the drum kit" loading="lazy" width="1080" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ Results (rule + rich text) -->
+  <section class="section container" aria-labelledby="results-title" data-animate>
+    <div class="ruled">
+      <span class="rule ruled__rule" aria-hidden="true"></span>
+      <div class="ruled__body">
+        <div class="stack">
+          <h2 id="results-title" class="t-h2" data-split><em>Results</em> that speak for themselves</h2>
+          <p class="t-lead">Year after year, 85% of our leavers win places at top-25% universities.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="#"><span>Our academic results</span></a>
+          <a class="btn" href="#"><span>Awards &amp; recognition</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Illustrations: placeholders for short paint-in videos (mp4), so no image reveal here -->
+  <div class="illustration illustration--right container" aria-hidden="true">
+    <img src="images/illustration-mortarboard.jpg" alt="" width="540" height="360" loading="lazy">
+  </div>
+
+  <!-- ============================================================ Text & media (Head's welcome video) -->
+  <section class="section section--tight-top container" aria-labelledby="welcome-title" data-animate>
+    <div class="welcome">
+      <h2 id="welcome-title" class="welcome__eyebrow t-lead" data-split>A <em>welcome</em> from our Head</h2>
+
+      <div class="welcome__media" data-reveal data-parallax>
+        <img src="images/head-video.jpg" alt="Alex, Head of Bancroft's, smiling in the quad" loading="lazy" width="1024" height="654">
+        <button type="button" class="play-btn" aria-label="Play the Head's welcome video">
+          <img src="images/icons/play.svg" alt="" width="80" height="80">
+        </button>
+      </div>
+
+      <div class="welcome__body">
+        <p class="t-h2">Watch Alex introduce Bancroft's, and hear what makes our school community so special.</p>
+        <a class="btn" href="#"><span>Read the Head’s welcome</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Quotes -->
+  <section class="section container quotes" aria-labelledby="quotes-title" data-animate>
+    <div class="stack stack--center">
+      <h2 id="quotes-title" class="t-h3" data-split>Life at Bancroft’s</h2>
+      <p class="t-body quotes__intro">Don’t take our word for it. Hear it from the families who know us best.</p>
+    </div>
+    <!-- Progress bar for a rotating quote (to be animated later) -->
+    <span class="timer" aria-hidden="true"><span class="timer__bar"></span></span>
+    <figure class="quote">
+      <blockquote class="t-h2"><p>“Within a term, she wasn’t just settled.<br class="br-desktop"> She’d found her people.”</p></blockquote>
+      <figcaption class="t-eyebrow">Year 7 parent</figcaption>
+    </figure>
+    <a class="btn" href="#"><span>Go to School Life</span></a>
+  </section>
+
+  <div class="illustration illustration--left container" aria-hidden="true">
+    <img src="images/illustration-books.jpg" alt="" width="648" height="360" loading="lazy">
+  </div>
+
+  <!-- ============================================================ Latest news (card list) -->
+  <section class="section section--tight-top container" aria-labelledby="news-title" data-animate>
+    <div class="news">
+      <span class="rule news__rule" aria-hidden="true"></span>
+      <div class="news__head stack">
+        <h2 id="news-title" class="t-h2" data-split>Latest news</h2>
+        <p class="t-body">There’s always a lot going on here at Bancroft’s. From exciting plays to thrilling sports matches.</p>
+      </div>
+      <a class="btn news__cta" href="#"><span>See all news</span></a>
+
+      <article class="card">
+        <a class="card__link" href="#">
+          <div class="card__image card__image--cover" data-reveal data-parallax>
+            <img src="images/news-cambridge.jpg" alt="" loading="lazy" width="600" height="450">
+          </div>
+          <p class="card__meta t-eyebrow"><time datetime="2026-11-04">4th November 2026</time> / Whole School</p>
+          <h3 class="card__title t-h4">Runner-Up in Cambridge Essay Competition</h3>
+        </a>
+      </article>
+
+      <article class="card">
+        <a class="card__link" href="#">
+          <div class="card__image card__image--contain" style="--card-bg: #f5b5b6" data-reveal data-reveal-delay="150">
+            <img src="images/news-martha-mills.jpg" alt="" loading="lazy" width="1080" height="811">
+          </div>
+          <p class="card__meta t-eyebrow"><time datetime="2026-10-14">14th October 2026</time> / Whole School</p>
+          <h3 class="card__title t-h4">Success in the Martha Mills Young Writers’ Prize</h3>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ Promo (book a visit) -->
+  <section class="promo container" id="visit" aria-labelledby="promo-title" data-animate>
+    <div class="promo__backdrop">
+      <div class="promo__art" data-parallax="soft">
+        <img src="images/promo-quad.jpg?v=2" alt="" loading="lazy" width="1280" height="1229">
+      </div>
+      <div class="promo__content">
+        <div class="stack stack--center">
+          <h2 id="promo-title" class="t-h2" data-split>See Bancroft's for <em>yourself</em></h2>
+          <p class="t-body promo__intro">The best way to know if Bancroft's is right for your child is to visit. Meet our pupils and staff, explore the grounds and feel the community first-hand.</p>
+        </div>
+        <span class="timer timer--short" aria-hidden="true"><span class="timer__bar"></span></span>
+        <a class="btn" href="#"><span>Book a Visit</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================ Footer -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <img class="footer-crest" src="images/crest.svg" alt="Bancroft's School crest" width="192" height="140">
+
+    <div class="footer-signup">
+      <p class="t-lead">Get open event dates and admissions updates before places fill up.</p>
+      <form class="signup" action="#" method="post">
+        <label class="t-eyebrow" for="signup-email">Be the first to know</label>
+        <div class="signup__field">
+          <input id="signup-email" type="email" name="email" placeholder="Email address..." autocomplete="email" required>
+          <button type="submit" aria-label="Sign up"><img src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button>
+        </div>
+      </form>
+      <!-- Turns off smooth scrolling, reveals, parallax and the hero fades (js/site.js) -->
+      <button type="button" class="motion-toggle" role="switch" aria-checked="false">
+        <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__knob"></span></span>
+        <span class="motion-toggle__label">Reduce site motion</span>
+      </button>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <div class="footer-links__col">
+        <h2 class="t-eyebrow">Get in Touch</h2>
+        <ul role="list">
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Policies &amp; Procedures</a></li>
+          <li><a href="#">Working at Bancroft’s</a></li>
+        </ul>
+      </div>
+      <div class="footer-links__col">
+        <h2 class="t-eyebrow">Follow us</h2>
+        <ul role="list">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+      <div class="footer-links__col">
+        <h2 class="t-eyebrow">Bancroft's Family</h2>
+        <ul role="list">
+          <li><a href="#">Our Family of Schools</a></li>
+          <li><a href="#">Foundation</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="footer-badges">
+      <ul class="footer-badges__list" role="list">
+        <li><img src="images/badges/hmc.png" alt="HMC – Leading Independent Schools" width="69" height="38"></li>
+        <li><img src="images/badges/te.png" alt="Times Educational" width="35" height="39"></li>
+        <li><img src="images/badges/good-schools-guide.png" alt="The Good Schools Guide" width="34" height="34"></li>
+      </ul>
+      <a class="back-to-top" href="#top" aria-label="Back to top"><img src="images/icons/arrow-up.svg" alt="" width="16" height="12"></a>
+    </div>
+
+    <div class="footer-legal t-small">
+      <p class="footer-legal__line">
+        <span>© 2026 Bancroft's School. Registered charity</span>
+        <span class="footer-legal__links"><a href="#">Terms &amp; Conditions</a><span class="sep" aria-hidden="true">/</span><a href="#">Policies</a></span>
+      </p>
+      <p>Bancroft's School is registered as a company in England &amp; Wales, No 3513962; registered charity No. 1068532</p>
+      <p class="footer-legal__credit">Site by <a href="https://www.yoyodesign.com">Yoyo</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Smooth scrolling (same library and version as the Widgit concept) -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="js/site.js?v=41"></script>
+</body>
+</html>

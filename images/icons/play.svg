@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arrow Button">
+<g clip-path="url(#clip0_0_6)">
+<rect width="80" height="80" rx="40" fill="#2C4255"/>
+<circle id="Background Circle" cx="39.9999" cy="120" r="40" fill="#2C4255"/>
+<path id="Vector 84" d="M34.7828 52.1736V27.8257L52.1741 39.9996L34.7828 52.1736Z" fill="#F4EFE6"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="80" height="80" rx="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>
