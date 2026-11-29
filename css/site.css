@@ -840,6 +840,8 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
 .quotes__intro { max-width: 490px; }
 .quote { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 1014px; }
 .quote blockquote { margin: 0; font-style: italic; }
+/* Under 1024px: 32px extra each side, so the quote doesn't run edge to edge */
+@media (max-width: 1023px) { .quote { padding-inline: 32px; } }
 .br-desktop { display: none; }
 @media (min-width: 1024px) {
   .quotes .stack { max-width: 1014px; }
@@ -1198,6 +1200,8 @@ html.reduce-motion .motion-toggle__knob { transition: none; }
 .page-head { margin-top: 40px; }
 .page-head h1 { max-width: 1014px; margin: 0; }
 .page-head__intro { max-width: 608px; margin: 0; }
+/* Under 1024px: 32px extra each side (on top of the page margin) for the heading and intro */
+@media (max-width: 1023px) { .page-head > .stack { padding-inline: 32px; } }
 
 /* ---------- Large media (hero image across the grid) ---------- */
 .large-media { margin-top: var(--sp-head); }
