@@ -217,3 +217,6 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Fallback fonts:** `minion-fallback` (Times New Roman at 98.65%, italic at 96.66%) and `proxima-fallback` (Arial at 98.08%) are measured to match the brand fonts' widths. Lines wrap the same before and after Adobe Fonts arrives, so the page doesn't jump (within 1px on the 11+ page at 375px; Georgia moved it 20px).
 - **Parallax layers:** an image gets `will-change` only while its frame is on or near the screen (`.is-onscreen`, from the parallax IntersectionObserver), so phones aren't holding 15 large photo layers at once.
 - **`decoding="async"`:** removed again; it was suspected of leaving images unpainted on iOS.
+- **Inner-page opening waits for fonts:** the `<head>` script sets `html.fonts-pending`. On inner pages, the heading, intro and hero image (`.page-head`, `.large-media`) stay hidden until Minion Pro (regular and italic) and Proxima Nova have loaded, at most 1.5s. They then fade in (0.4s) already in their final layout, so nothing jumps.
+  - The split headings also wait for this before animating.
+  - The homepage doesn't need it, because its opening text sits in a fixed-height hero.

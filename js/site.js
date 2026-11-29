@@ -193,7 +193,13 @@
   }
 
   if (splitEls.length) {
-    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    // Wait for the brand fonts: the <head> script clears html.fonts-pending once they're in
+    const fontsReady = new Promise(function (resolve) {
+      if (!root.classList.contains("fonts-pending")) return resolve();
+      new MutationObserver(function (list, obs) {
+        if (!root.classList.contains("fonts-pending")) { obs.disconnect(); resolve(); }
+      }).observe(root, { attributes: true, attributeFilter: ["class"] });
+    });
     // Don't hold the headings back for ever if the fonts are slow
     Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 2000); })]).then(function () {
       splitEls.forEach(splitText);
