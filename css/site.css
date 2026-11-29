@@ -209,6 +209,20 @@ img.img-in { animation: img-in .6s ease-out; }
   pointer-events: none;
 }
 @media (min-width: 768px) { .header-strip { height: 88px; } }
+/* Touch screens: a 1px Oats strip fixed to the bottom edge. iOS 26 Safari only draws a solid
+   bar behind its bottom toolbar when a fixed element touches that edge (the homepage hero
+   does); otherwise the page shows through. This keeps it solid Oats on every page, menu open
+   or closed. It sits under Safari's bar, so it isn't seen. */
+.chin-strip { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .chin-strip {
+    display: block;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;   /* above the menu (40) */
+    height: 1px;
+    background: var(--oats);
+    pointer-events: none;
+  }
+}
 .site-header__inner {
   max-width: var(--page-max);
   margin-inline: auto;
