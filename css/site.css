@@ -281,7 +281,10 @@ html.menu-open { overflow: hidden; }
 .menu {
   position: fixed; inset: 0; z-index: 40;
   padding-top: 78px;                      /* header height */
-  background: var(--royal-blue);
+  /* Royal Blue painted as an image, with no background-colour: Safari (iOS 26) tints its
+     browser bar with the background-colour of a fixed element at the top of the screen, so
+     this keeps the bar on the page's Oats while the menu is open. */
+  background: linear-gradient(var(--royal-blue), var(--royal-blue));
   color: var(--oats);
   overflow-y: auto;
   overscroll-behavior: contain;
