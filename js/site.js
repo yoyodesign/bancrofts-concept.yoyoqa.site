@@ -318,7 +318,8 @@
 
   /* ---------- Timeline line (inner pages) ----------
      The gold line runs from just above the first number to the middle of the last one (it
-     disappears behind that number's Oats box). On desktop the numbers are sticky, so their
+     disappears behind that number's Oats box); on small screens it carries on to the last
+     step's text. On desktop the numbers are sticky, so their
      resting place (the top of their step) is used rather than where they are on screen. Its
      ends depend on the layout, so they're
      measured here and set as --line-top / --line-bottom; redone on resize and once the fonts
@@ -361,7 +362,16 @@
       };
       const first = at(nums[0]), last = at(nums[nums.length - 1]);
       tl.style.setProperty("--line-top", Math.max(0, first.top - 25) + "px");
-      tl.style.setProperty("--line-bottom", Math.max(0, box.height - (last.top + last.height / 2)) + "px");
+      // Single column (under 1024px): the line carries on past the last number down to its
+      // text box, as it does between the number and text in every other step.
+      // Desktop: it stops in the middle of the last number.
+      const lastStep = nums[nums.length - 1].closest(".timeline__step");
+      const lastDetails = lastStep.querySelector(".timeline__details");
+      const stacked = getComputedStyle(lastStep).display !== "grid";
+      const end = stacked && lastDetails
+        ? lastDetails.getBoundingClientRect().top - box.top
+        : last.top + last.height / 2;
+      tl.style.setProperty("--line-bottom", Math.max(0, box.height - end) + "px");
     });
   }
   if (timelines.length) {
