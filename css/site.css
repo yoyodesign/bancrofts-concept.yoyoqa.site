@@ -1352,7 +1352,7 @@ html.reduce-motion .page-head[data-hero-follow] { translate: none; }
 .timeline-section__title { margin: 0 0 var(--sp-head); text-align: center; }
 .timeline {
   position: relative;
-  display: flex; flex-direction: column; gap: 80px;
+  display: flex; flex-direction: column; gap: 112px;   /* between steps, under 1024px */
   margin: 0; padding: 0; list-style: none;
 }
 .timeline::before {
