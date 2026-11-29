@@ -939,6 +939,10 @@ html.reduce-motion [data-quote] figcaption { translate: none; transition: opacit
 .timer--fill .timer__bar { width: 100%; transform-origin: left center; scale: 0 1; }
 .timer--fill.is-running .timer__bar { animation: timer-fill var(--dur, 7s) linear forwards; }
 .timer--fill.is-paused .timer__bar { animation-play-state: paused; }
+/* When a quote's time is up the bar slides back to the start before the next one begins */
+.timer--fill.is-rewinding .timer__bar { animation: timer-rewind .6s var(--ease-out) forwards; }
+html.reduce-motion .timer--fill.is-rewinding .timer__bar { animation-duration: 1ms; }
+@keyframes timer-rewind { from { scale: 1 1; } to { scale: 0 1; } }
 html.reduce-motion .timer--fill.is-running .timer__bar { animation-timing-function: steps(3, end); }
 @keyframes timer-fill { from { scale: 0 1; } to { scale: 1 1; } }
 /* Under 1024px: 32px extra each side, so the quote doesn't run edge to edge */
@@ -1243,9 +1247,10 @@ html.reduce-motion [data-parallax]:not([data-parallax="soft"]) > img { translate
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  /* room for descenders and italic overhang, without changing the spacing */
-  padding: 0 .06em .14em;
-  margin: 0 -.06em -.14em;
+  /* room for tall letters (an italic f rises above the line), descenders and italic
+     overhang, without changing the spacing */
+  padding: .2em .06em .14em;
+  margin: -.2em -.06em -.14em;
 }
 .c__i { display: inline-block; }
 

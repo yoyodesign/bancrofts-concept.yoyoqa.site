@@ -250,7 +250,7 @@
         });
       });
       timer.style.setProperty("--dur", (write + QUOTE_READ) + "ms");
-      timer.classList.remove("is-running");
+      timer.classList.remove("is-running", "is-rewinding");
       void timer.offsetWidth;            // restart the fill from empty
       timer.classList.add("is-running");
       syncPause();
@@ -262,13 +262,22 @@
       void slide.offsetWidth;
       slide.classList.remove("is-resetting");
     }
+    // Time's up: the quote fades out while the bar slides back to the start; the next quote
+    // begins once the bar is back
     function next() {
       const out = slides[index];
       out.classList.add("is-leaving");
-      index = (index + 1) % slides.length;
-      setTimeout(function () { reset(out); play(index); }, QUOTE_FADE);
+      setTimeout(function () { reset(out); }, QUOTE_FADE);
+      timer.classList.remove("is-running");
+      timer.classList.add("is-rewinding");
     }
-    timer.addEventListener("animationend", next);
+    timer.addEventListener("animationend", function (e) {
+      if (e.animationName === "timer-fill") next();
+      else if (e.animationName === "timer-rewind") {
+        index = (index + 1) % slides.length;
+        play(index);
+      }
+    });
 
     // Start once it's on screen and the quotes have been split into letters (after the fonts)
     function tryStart() {

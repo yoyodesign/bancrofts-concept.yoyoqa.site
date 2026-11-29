@@ -228,7 +228,7 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Sequence:**
   - Once the carousel is 40% on screen, the first quote writes in, using the same letter rise as the headings (28ms per letter).
   - The gold bar (`.timer--fill`) fills as the countdown. Its length is the write-in time plus `QUOTE_READ` (6000ms).
-  - When the bar is full, the quote fades out (`QUOTE_FADE`, 300ms), the next one writes in, and its caption fades up.
+  - When the bar is full, the quote fades out (`QUOTE_FADE`, 300ms) while the bar slides back to the start (0.6s, `timer-rewind`). The next quote then writes in, and its caption fades up.
 - **Pausing:** it pauses on mouse hover, on keyboard focus (the carousel is a tab stop), off screen and in a background tab. On phones a tap doesn't pause it.
 - **Reduce site motion:** quotes show without the letter rise, and the bar fills in three steps.
 - **Settings:** `QUOTE_READ` and `QUOTE_FADE` are at the top of the carousel code in `js/site.js`.
