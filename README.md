@@ -201,3 +201,15 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Loading:** images in the page load straight away (no `loading="lazy"`). At the phone sizes, the whole 11+ page is about 330KB.
   - Only images that are hidden on phones stay lazy: the menu card, the pinned text & media set (`data-i`) and the tower still.
   - Safari starts lazy images very late, which showed as empty pastel frames.
+
+## Loading
+
+- **Lenis:** self-hosted at `js/lenis.min.js` (1.3.27), so `site.js` never waits on a CDN before it shows the hidden (`html.reveal`) content.
+- **Adobe Fonts:** the kit stylesheet loads without blocking (`rel="preload"` then a swap to stylesheet, with a `<noscript>` fallback). Pages draw straight away in Georgia, and Minion Pro / Proxima Nova swap in when they arrive.
+  - When fonts land, `site.js` fires a `resize`, so measured layouts (timeline line, pinned images, hero story) update.
+  - Setting the kit's Font display to "swap" in Adobe Fonts also helps.
+- **Images:**
+  - Every page image has `decoding="async"`.
+  - Below-the-fold images are `fetchpriority="low"`, and the 11+ hero is `high`.
+  - The fade-in is 0.3s.
+- **Fly-through frames:** they load as you scroll towards them: the frame showing plus `STORY_LOAD_AHEAD` (2) more. The first ones wait until the page has loaded or you start scrolling.

@@ -50,6 +50,15 @@
     img.addEventListener("error", done, { once: true });
   });
 
+  /* The Adobe Fonts stylesheet loads without blocking the page, so the brand fonts can land
+     after the first paint (swapping in for the fallback serif). Anything that measures text
+     (timeline line, pinned images, hero story) listens for resize, so nudge it then. */
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", function () {
+      window.dispatchEvent(new Event("resize"));
+    });
+  }
+
   /* ---------- Lenis smooth scrolling ----------
      Same setup as the Widgit concept (Lenis 1.3.27, lerp 0.1). Off with reduced motion;
      touch scrolling stays native. In-page links (e.g. "Visit us", "Back to top") glide to
@@ -465,17 +474,21 @@
     const STORY_VEIL = [0.8, 0.9]; // the veil fades on between these; Scene 3 then plays
     const lead = story.querySelector(".hero__lead");
     const frames = [...story.querySelectorAll(".hero__frame")];
-    // The frames load once the page has, so they don't hold up the first view
-    function loadFrames() {
-      frames.forEach(function (img) {
-        // the phone crop (<source>) first, so phones never fetch the wide one
-        const source = img.parentElement.querySelector("source[data-srcset]");
-        if (source) { source.srcset = source.dataset.srcset; source.removeAttribute("data-srcset"); }
-        if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
-      });
+    /* Frames load as you scroll towards them: the next STORY_LOAD_AHEAD after the one showing.
+       The first ones wait for the page to finish loading (or for you to start scrolling), so
+       they never hold up the first view. The last frame loads with the page (no-JS fallback). */
+    const STORY_LOAD_AHEAD = 2;
+    let pageLoaded = document.readyState === "complete";
+    function loadFrame(img) {
+      // the phone crop (<source>) first, so phones never fetch the wide one
+      const source = img.parentElement.querySelector("source[data-srcset]");
+      if (source) { source.srcset = source.dataset.srcset; source.removeAttribute("data-srcset"); }
+      if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
     }
-    if (document.readyState === "complete") loadFrames();
-    else window.addEventListener("load", loadFrames);
+    function loadFramesUpTo(last) {
+      frames.forEach(function (img, i) { if (i <= last) loadFrame(img); });
+    }
+    if (!pageLoaded) window.addEventListener("load", function () { pageLoaded = true; queue(); });
     const entry = story.querySelector(".hero__content");
     const scene3 = [...entry.querySelectorAll("[data-split], [data-fade], [data-open]")];
     let scene3On = false;
@@ -563,6 +576,8 @@
       });
       // frames fully covered by a later one needn't be drawn
       frames.forEach(function (img, i) { img.style.visibility = i < top ? "hidden" : ""; });
+      // fetch the frame showing plus the next few
+      if (pageLoaded || p > 0) loadFramesUpTo(Math.max(top, 0) + STORY_LOAD_AHEAD);
       // Layers that are (almost) invisible can't be clicked or tabbed to
       lead.toggleAttribute("data-off", pz > 0.3);
       // Scene 3 plays once the veil is full; resets if you scroll back (with a little slack)

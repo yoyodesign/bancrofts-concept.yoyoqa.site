@@ -83,7 +83,7 @@ em { font-style: italic; }
 
 /* Images fade in as they arrive (js/site.js adds these while an image downloads) */
 img.img-wait { filter: opacity(0); }
-img.img-in { animation: img-in .6s ease-out; }
+img.img-in { animation: img-in .3s ease-out; }
 @keyframes img-in { from { filter: opacity(0); } to { filter: opacity(1); } }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
