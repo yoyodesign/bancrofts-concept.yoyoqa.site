@@ -1249,8 +1249,8 @@ html.reduce-motion [data-parallax]:not([data-parallax="soft"]) > img { translate
   vertical-align: top;
   /* room for tall letters (an italic f rises above the line), descenders and italic
      overhang, without changing the spacing */
-  padding: .2em .06em .14em;
-  margin: -.2em -.06em -.14em;
+  padding: .2em .3em .14em;          /* .3em sides: an italic f's hook reaches well past its box */
+  margin: -.2em -.3em -.14em;
 }
 .c__i { display: inline-block; }
 
