@@ -20,7 +20,7 @@
     if (reduce) root.classList.add("reduce-motion");
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=68">
+<link rel="stylesheet" href="css/site.css?v=69">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>
@@ -457,6 +457,7 @@
     <img class="footer-crest" src="images/crest.svg" alt="Bancroft's School crest" width="192" height="140">
 
     <div class="footer-signup">
+      <div class="footer-signup__main">
       <p class="t-lead">Get open event dates and admissions updates before places fill up.</p>
       <form class="signup" action="#" method="post">
         <label class="t-eyebrow" for="signup-email">Be the first to know</label>
@@ -465,7 +466,9 @@
           <button type="submit" aria-label="Sign up"><img src="images/icons/arrow-right.svg" alt="" width="16" height="12"></button>
         </div>
       </form>
-      <!-- Turns off smooth scrolling, reveals, parallax and the hero fades (js/site.js) -->
+      </div>
+      <!-- Phones: shown under the badges instead (css/site.css).
+           Turns off smooth scrolling, reveals, parallax and the hero fades (js/site.js) -->
       <button type="button" class="motion-toggle" role="switch" aria-checked="false">
         <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__knob"></span></span>
         <span class="motion-toggle__label">Reduce site motion</span>

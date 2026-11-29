@@ -947,6 +947,15 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
 
 .footer-crest { grid-area: crest; width: 160px; margin-bottom: -36px; }  /* 32px to the text on mobile */
 .footer-signup { grid-area: signup; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.footer-signup__main { display: flex; flex-direction: column; align-items: flex-start; gap: inherit; }
+/* Phones: the motion switch moves below the badges. .footer-signup steps out of the grid
+   (display: contents) so its text + form and the switch can sit in separate rows. */
+@media (max-width: 767px) {
+  .site-footer__inner { grid-template-areas: "crest" "signup" "links" "badges" "motion" "legal"; }
+  .footer-signup { display: contents; }
+  .footer-signup__main { grid-area: signup; }
+  .footer-signup .motion-toggle { grid-area: motion; justify-self: start; }
+}
 .footer-signup .t-lead { max-width: 300px; }
 @media (min-width: 768px) { .footer-signup .t-lead { max-width: 403px; } }
 .signup { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 489px; }
