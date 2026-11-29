@@ -213,3 +213,4 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
   - Below-the-fold images are `fetchpriority="low"`, and the 11+ hero is `high`.
   - The fade-in is 0.3s.
 - **Fly-through frames:** they load as you scroll towards them: the frame showing plus `STORY_LOAD_AHEAD` (2) more. The first ones wait until the page has loaded or you start scrolling.
+- **11+ hero on touch screens:** where the browser supports scroll timelines (Safari 26, Chrome), the opening runs as a CSS scroll-driven animation (`animation-timeline: scroll(root)`, over the first 60vh). The browser keeps it in step with native scrolling. Other browsers, and desktop, use the JS `--hp` version. If you change `HERO_OPEN_DISTANCE`, change the `60vh` ranges to match.

@@ -1285,6 +1285,36 @@ html.reduce-motion .large-media__frame[data-hero-open] img { scale: 1; }
   translate: 0 calc((1 - var(--hp, 0)) * (var(--sp-head) + 192px - 40px) / 2);
 }
 html.reduce-motion .page-head[data-hero-follow] { translate: none; }
+/* Touch screens: the same opening, run by the browser as a scroll-driven animation over the
+   first 60vh of scroll (HERO_OPEN_DISTANCE in js/site.js) rather than by JS setting --hp each
+   frame, which lags behind native scrolling on phones and judders. Animations override the
+   --hp-based values above; browsers without scroll timelines keep the JS version. */
+@supports (animation-timeline: scroll()) {
+  html.touch-reveal:not(.reduce-motion).reveal .large-media__frame[data-hero-open] {
+    animation: hero-open linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+  html.touch-reveal:not(.reduce-motion).reveal .large-media__frame[data-hero-open] img {
+    animation: hero-open-img linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+  html.touch-reveal:not(.reduce-motion).reveal .page-head[data-hero-follow] {
+    animation: hero-follow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+}
+@keyframes hero-open {
+  from { clip-path: inset(0 var(--hero-closed)); translate: 0 192px; }
+  to   { clip-path: inset(0 0); translate: 0 0; }
+}
+@keyframes hero-open-img { from { scale: 1.15; } to { scale: 1; } }
+@keyframes hero-follow {
+  from { translate: 0 calc((var(--sp-head) + 192px - 40px) / 2); }
+  to   { translate: 0 0; }
+}
 
 /* ---------- Intro (large rich text) ---------- */
 .senior-intro {
