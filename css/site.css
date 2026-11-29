@@ -849,6 +849,11 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
   background: var(--sage);
 }
 .welcome > * { position: relative; }
+/* On the Sage panel the usual Sage rollover would vanish, so it goes Oats (as on the menu card) */
+@media (hover: hover) {
+  .welcome:not(.welcome--sunrise) .btn:hover { background: rgba(244, 239, 230, 0.6); }
+  .welcome:not(.welcome--sunrise) .btn:hover > span { background: var(--oats); color: var(--royal-blue); }
+}
 .welcome__eyebrow, .welcome__body { padding-inline: var(--indent) 29px; }
 .welcome__media {
   margin: 48px 29px 48px 0;
