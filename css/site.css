@@ -209,18 +209,18 @@ img.img-in { animation: img-in .6s ease-out; }
   pointer-events: none;
 }
 @media (min-width: 768px) { .header-strip { height: 88px; } }
-/* Touch screens: a 1px Oats strip fixed to the bottom edge. iOS 26 Safari only draws a solid
-   bar behind its bottom toolbar when a fixed element touches that edge (the homepage hero
-   does); otherwise the page shows through. This keeps it solid Oats on every page, menu open
-   or closed. It sits under Safari's bar, so it isn't seen. */
+/* Touch screens: an Oats strip fixed to the bottom edge. iOS 26 Safari only draws a solid
+   bar behind its bottom toolbar when it finds a fixed/sticky element at that edge (on the
+   homepage, the pinned hero); otherwise the page shows through. Safari finds it by
+   hit-testing (like a tap), so the strip must be tappable (no pointer-events: none) and a
+   few pixels tall. It reads as part of Safari's Oats bar. Sits above the menu (40). */
 .chin-strip { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .chin-strip {
     display: block;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;   /* above the menu (40) */
-    height: 1px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+    height: 8px;
     background: var(--oats);
-    pointer-events: none;
   }
 }
 .site-header__inner {
