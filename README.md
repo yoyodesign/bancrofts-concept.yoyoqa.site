@@ -183,3 +183,11 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 
 - **Keyboard:** opening the menu from the keyboard moves focus to the first link (and to Back / the section button within sections).
 - **Tap or click:** focus goes to the menu panel itself (`#site-menu`, `tabindex="-1"`, no outline), so phones don't draw a focus ring on Admissions.
+
+## Reveals play once
+
+- **Images (`data-reveal`):** the opening still follows the scroll on the way down, but `--rp` only ever goes up, so scrolling back up never closes an image.
+- **Headings and fades (`data-split`, `data-fade`):** they play the first time they pass `TEXT_TRIGGER`, then stay revealed.
+- **Landing partway down:** anything already above the screen (a reload or a link partway down the page) shows revealed straight away.
+- **Still follow the scroll both ways:** image parallax, the homepage hero story (including the Scene 3 reset) and the 11+ hero opening.
+- **Reload:** a page reload starts everything fresh.

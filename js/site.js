@@ -64,13 +64,15 @@
   syncLenis();
   document.addEventListener("motionchange", syncLenis);
 
-  /* ---------- Reveals: images, headings (and fades) – scroll-driven ----------
-     Images are scroll-driven: each gets --rp, 0 → 1, as it scrolls up the screen (IMAGE_START
-     → IMAGE_END; data-reveal-line sets a different finish, e.g. 0.25 for the large photo), so
-     scrolling back up closes it again.
+  /* ---------- Reveals: images, headings (and fades) – each plays once ----------
+     Images are scroll-driven on the way down: each gets --rp, 0 → 1, as it scrolls up the
+     screen (IMAGE_START → IMAGE_END; data-reveal-line sets a different finish, e.g. 0.25 for
+     the large photo). --rp only ever goes up, so scrolling back up never closes an image.
      Headings ([data-split]) and [data-fade] are triggered: .is-revealed is added once their top
-     passes TEXT_TRIGGER and the CSS plays the animation; it resets once they're back off the
-     bottom of the screen, so it plays again next time.
+     passes TEXT_TRIGGER and the CSS plays the animation, then they stay revealed.
+     Anything already above the screen (a reload or link partway down the page) shows revealed.
+     A page reload starts everything fresh. The parallax, the homepage hero story and the 11+
+     hero opening are separate and still follow the scroll both ways.
      data-reveal-delay="250" (ms) pushes an image's range a little further up the screen, so
      images side by side open one after the other.
      data-split="load" (the opening heading) plays on load instead: it gets .is-revealed.
@@ -97,11 +99,10 @@
       // hero Scene 3 is played by the scroll story instead (see below)
       if (el.closest("[data-story-reveal]")) return;
       const r = el.getBoundingClientRect();
-      // Text is triggered: plays once past the line, resets once back off the bottom
+      // Text is triggered: plays once past the line (or if already above it), then stays
       if (!el.hasAttribute("data-reveal")) {
         const line = el.dataset.split === "load" ? 1 : TEXT_TRIGGER;
-        if (still || (r.top < vh * line && r.bottom > 0)) el.classList.add("is-revealed");
-        else if (r.top > vh) el.classList.remove("is-revealed");
+        if (still || r.top < vh * line) el.classList.add("is-revealed");
         return;
       }
       // Images are scroll-driven
@@ -109,7 +110,10 @@
       let to = parseFloat(el.dataset.revealLine) || IMAGE_END;
       const lag = (parseFloat(el.dataset.revealDelay) || 0) / 1000 * 0.25;
       from -= lag; to -= lag;
-      const p = still ? 1 : Math.min(1, Math.max(0, (vh * from - r.top) / (vh * (from - to))));
+      const now = still ? 1 : Math.min(1, Math.max(0, (vh * from - r.top) / (vh * (from - to))));
+      const p = Math.max(now, el._rp || 0);   // never closes again
+      if (p === el._rp) return;
+      el._rp = p;
       el.style.setProperty("--rp", p.toFixed(4));
     });
   }
