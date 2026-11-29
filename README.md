@@ -220,3 +220,15 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Inner-page opening waits for fonts:** the `<head>` script sets `html.fonts-pending`. On inner pages, the heading, intro and hero image (`.page-head`, `.large-media`) stay hidden until Minion Pro (regular and italic) and Proxima Nova have loaded, at most 1.5s. They then fade in (0.4s) already in their final layout, so nothing jumps.
   - The split headings also wait for this before animating.
   - The homepage doesn't need it, because its opening text sits in a fixed-height hero.
+
+## Quote carousel (homepage)
+
+- **Markup:** `[data-quotes]` holds three `figure[data-quote]`. Each quote is in a `<p data-split="carousel" aria-hidden="true">` (the animated letters) plus a `.sr-only` copy for screen readers. To add a quote, copy a figure.
+- **Layout:** the quotes share one grid cell, so the section is as tall as the longest and nothing below moves.
+- **Sequence:**
+  - Once the carousel is 40% on screen, the first quote writes in, using the same letter rise as the headings (28ms per letter).
+  - The gold bar (`.timer--fill`) fills as the countdown. Its length is the write-in time plus `QUOTE_READ` (6000ms).
+  - When the bar is full, the quote fades out (`QUOTE_FADE`, 300ms), the next one writes in, and its caption fades up.
+- **Pausing:** it pauses on mouse hover, on keyboard focus (the carousel is a tab stop), off screen and in a background tab. On phones a tap doesn't pause it.
+- **Reduce site motion:** quotes show without the letter rise, and the bar fills in three steps.
+- **Settings:** `QUOTE_READ` and `QUOTE_FADE` are at the top of the carousel code in `js/site.js`.

@@ -117,6 +117,8 @@
       if (el.hasAttribute("data-split") && !el.classList.contains("is-split")) return;
       // hero Scene 3 is played by the scroll story instead (see below)
       if (el.closest("[data-story-reveal]")) return;
+      // the quote carousel plays its own quotes (see below)
+      if (el.closest("[data-quotes]")) return;
       const r = el.getBoundingClientRect();
       // Text is triggered: plays once past the line (or if already above it), then stays
       if (!el.hasAttribute("data-reveal")) {
@@ -206,6 +208,94 @@
       // next frame, so the letters are painted in their start position before revealing
       requestAnimationFrame(function () { requestAnimationFrame(updateReveal); });
     });
+  }
+
+  /* ---------- Quote carousel ----------
+     Three quotes in one spot ([data-quotes]). Once it's on screen, the first quote writes
+     itself in (same letter rise as the headings) while the gold bar fills as a countdown:
+     the time to write the quote plus QUOTE_READ to read it. When the bar is full the quote
+     fades out and the next writes in, round and round. The bar (and so the carousel) pauses
+     on hover, on keyboard focus, off screen and in a background tab.
+     Reduced motion: quotes swap with a fade and the bar steps instead of filling. */
+  const QUOTE_READ = 6000;      // ms to read each quote once it has written in
+  const QUOTE_FADE = 300;       // ms for the outgoing quote to fade
+  const quoteBox = document.querySelector("[data-quotes]");
+  if (quoteBox) {
+    const slides = [...quoteBox.querySelectorAll("[data-quote]")];
+    const timer = quoteBox.querySelector(".timer--fill");
+    const lettersOf = function (slide) { return slide.querySelector("[data-split]"); };
+    const hold = { hover: false, focus: false, off: true, hidden: document.hidden };
+    let index = 0, started = false;
+
+    function syncPause() {
+      const paused = hold.hover || hold.focus || hold.off || hold.hidden;
+      timer.classList.toggle("is-paused", paused);
+    }
+    // how long the letters take to write in (last letter's delay + its rise)
+    function writeTime(slide) {
+      if (motionReduced()) return 0;
+      const n = parseInt(getComputedStyle(lettersOf(slide)).getPropertyValue("--n"), 10) || 0;
+      return n * 28 + 900;
+    }
+    function play(i) {
+      const slide = slides[i];
+      const write = writeTime(slide);
+      slide.style.setProperty("--cap-delay", Math.max(0, write - 500) + "ms");
+      slide.classList.add("is-active");
+      // next frame, so the letters start below their masks
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          lettersOf(slide).classList.add("is-revealed");
+          slide.classList.add("is-playing");
+        });
+      });
+      timer.style.setProperty("--dur", (write + QUOTE_READ) + "ms");
+      timer.classList.remove("is-running");
+      void timer.offsetWidth;            // restart the fill from empty
+      timer.classList.add("is-running");
+      syncPause();
+    }
+    function reset(slide) {
+      slide.classList.add("is-resetting");
+      slide.classList.remove("is-active", "is-leaving", "is-playing");
+      lettersOf(slide).classList.remove("is-revealed");
+      void slide.offsetWidth;
+      slide.classList.remove("is-resetting");
+    }
+    function next() {
+      const out = slides[index];
+      out.classList.add("is-leaving");
+      index = (index + 1) % slides.length;
+      setTimeout(function () { reset(out); play(index); }, QUOTE_FADE);
+    }
+    timer.addEventListener("animationend", next);
+
+    // Start once it's on screen and the quotes have been split into letters (after the fonts)
+    function tryStart() {
+      if (started || hold.off) return;
+      if (!slides.every(function (s) { return lettersOf(s).classList.contains("is-split"); })) {
+        setTimeout(tryStart, 100);
+        return;
+      }
+      started = true;
+      play(0);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        hold.off = !entries[0].isIntersecting;
+        syncPause();
+        tryStart();
+      }, { threshold: 0.4 }).observe(quoteBox);
+    } else { hold.off = false; tryStart(); }
+
+    // Only a real mouse hover and keyboard focus pause it: on a phone a tap would otherwise
+    // count as both and leave it paused
+    const canHover = window.matchMedia("(hover: hover)");
+    quoteBox.addEventListener("mouseenter", function () { hold.hover = canHover.matches; syncPause(); });
+    quoteBox.addEventListener("mouseleave", function () { hold.hover = false; syncPause(); });
+    quoteBox.addEventListener("focusin", function () { hold.focus = quoteBox.matches(":focus-visible"); syncPause(); });
+    quoteBox.addEventListener("focusout", function () { hold.focus = false; syncPause(); });
+    document.addEventListener("visibilitychange", function () { hold.hidden = document.hidden; syncPause(); });
   }
 
   /* ---------- Tower paint-in video ----------
