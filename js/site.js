@@ -655,6 +655,16 @@
   function openMenu(keyboard) {
     clearTimeout(closeTimer);
     menu.classList.remove("is-closing");
+    /* Touch screens: iOS 26 Safari tints its browser bar with the colour of a fixed element
+       at the top of the screen, so a fixed blue panel turned the bar blue. There the panel is
+       placed (position: absolute) at the current scroll position instead – it looks the same,
+       as the page can't scroll while the menu is open. */
+    if (touchQuery.matches) {
+      root.classList.add("menu-anchored");
+      menu.style.setProperty("--menu-top", window.scrollY + "px");
+    } else {
+      root.classList.remove("menu-anchored");
+    }
     menu.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("menu-open");

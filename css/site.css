@@ -300,6 +300,11 @@ html.menu-open { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .menu[hidden] { display: none; }
+/* Touch screens: not fixed (see openMenu in js/site.js), but placed at the scroll position */
+html.menu-anchored .menu {
+  position: absolute; inset: auto 0 auto 0; top: var(--menu-top, 0px);
+  height: 100vh; height: 100dvh;
+}
 .menu__inner {
   max-width: var(--page-max);
   margin-inline: auto;
