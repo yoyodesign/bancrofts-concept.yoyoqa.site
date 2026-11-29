@@ -216,10 +216,30 @@ body::before {
   margin-bottom: 4px;
 }
 .menu-toggle { justify-self: start; }
-.menu-toggle__bars {
-  width: 10px; height: 4px;
-  border-block: 1px solid currentColor;
+/* Menu icon: two lines (::before, ::after) in a 10 × 4 box. Opening, they slide together
+   to the middle, then turn into a square cross; closing plays the same in reverse (turn back,
+   then slide apart). The box never changes size, so "Menu" doesn't move. */
+.menu-toggle__bars { position: relative; width: 10px; height: 4px; }
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 10px; height: 1px; background: currentColor;
+  translate: -50% calc(-50% - 1.5px);
+  /* closing: turn back first, then slide apart */
+  transition: translate .2s var(--ease-out) .16s, rotate .2s var(--ease-out), width .2s var(--ease-out);
 }
+.menu-toggle__bars::after { translate: -50% calc(-50% + 1.5px); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before,
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after {
+  width: 13px;
+  translate: -50% -50%;
+  rotate: 45deg;                     /* square cross, arms at right angles */
+  /* opening: slide together first, then turn */
+  transition: translate .2s var(--ease-out), rotate .25s var(--ease-out) .16s, width .25s var(--ease-out) .16s;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after { rotate: -45deg; }
+html.reduce-motion .menu-toggle__bars::before,
+html.reduce-motion .menu-toggle__bars::after { transition: none; }
 .logo { position: relative; display: block; width: 116px; height: 72px; }
 .logo__crest { position: absolute; left: 50%; top: 5px; width: 40px; transform: translateX(-50%); }
 .logo__wordmark { position: absolute; left: 50%; top: 39px; width: 110px; transform: translateX(-50%); }
@@ -237,10 +257,9 @@ body::before {
 }
 
 /* Header over the blue menu panel (html.header-on-blue, set by js/site.js while the panel's
-   edge is below the header): Oats text, logo and button. The "Menu" bars turn into a
-   square cross while the menu is open. */
+   edge is below the header): Oats text, logo and button. (The "Menu" bars turn into a
+   cross while the menu is open: see the menu icon above.) */
 .logo__wordmark--light { display: none; }
-.menu-toggle__bars { position: relative; }
 .header-on-blue .nav-link { color: var(--oats); }
 .header-on-blue .logo__wordmark { display: none; }
 .header-on-blue .logo__wordmark--light { display: block; }
@@ -251,14 +270,6 @@ body::before {
   .header-on-blue .visit-btn:hover { background: rgba(191, 211, 193, 0.6); }
   .header-on-blue .visit-btn:hover > span { background: var(--sage); }
 }
-.menu-toggle[aria-expanded="true"] .menu-toggle__bars { width: 10px; height: 10px; border: 0; }
-.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before,
-.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: 13px; height: 1px; background: currentColor;
-  transform: translate(-50%, -50%) rotate(45deg);   /* square cross, arms at right angles */
-}
-.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after { transform: translate(-50%, -50%) rotate(-45deg); }
 
 /* ======================================================================
    Menu (full-screen panel under the header)
