@@ -636,18 +636,23 @@ html.reduce-motion .scroll-cue .r__i { animation: none; }
    from the centre while the blue card opens inside it at the same pace, so the ring always
    shows round the card rather than the button looking masked. */
 .reveal .entry[data-open] { position: relative; isolation: isolate; background: transparent; }
+/* The ring opens with a clip rather than a scale, inset 4px less than the card on each
+   side (the card's 50% is of a box 8px narrower), so both edges move together and the ring
+   stays 4px thick all the way open. It fades on as it starts, hiding the 8px sliver. */
 .reveal .entry[data-open]::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
   background: var(--blue-50);
-  transform: scaleX(0);
-  transition: transform 1s var(--ease-out) var(--open-delay, 0ms), background-color .2s;
+  clip-path: inset(0 calc(50% - 4px));
+  opacity: 0;
+  transition: clip-path 1s var(--ease-out) var(--open-delay, 0ms),
+              opacity .15s linear var(--open-delay, 0ms), background-color .2s;
 }
 .reveal .entry[data-open] .entry__inner {
   clip-path: inset(0 50%);
   transition: clip-path 1s var(--ease-out) var(--open-delay, 0ms), background-color .2s, color .2s;
 }
-.reveal .entry[data-open].is-revealed::before { transform: scaleX(1); }
+.reveal .entry[data-open].is-revealed::before { clip-path: inset(0 0); opacity: 1; }
 .reveal .entry[data-open].is-revealed .entry__inner { clip-path: inset(0 0); }
 @media (hover: hover) {
   .reveal .entry[data-open]:hover::before { background: rgba(191, 211, 193, 0.6); }
@@ -655,7 +660,7 @@ html.reduce-motion .scroll-cue .r__i { animation: none; }
 .entry-points li:nth-child(1) .entry { --open-delay: 700ms; }
 .entry-points li:nth-child(2) .entry { --open-delay: 850ms; }
 .entry-points li:nth-child(3) .entry { --open-delay: 1000ms; }
-html.reduce-motion .entry[data-open]::before { transform: none; transition: background-color .2s; }
+html.reduce-motion .entry[data-open]::before { clip-path: none; opacity: 1; transition: background-color .2s; }
 html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition: background-color .2s, color .2s; }
 /* Hidden layers can't be clicked or tabbed to (JS toggles these) */
 .hero [data-off] { visibility: hidden; }
