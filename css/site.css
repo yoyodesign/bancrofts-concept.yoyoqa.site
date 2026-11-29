@@ -550,20 +550,19 @@ html.reduce-motion .site-header .nav-link { transition: none; }
   opacity: calc(var(--p2) * 0.9);
 }
 
-/* Tower (Scene 1): bottom-centred, bleeding off the bottom edge. On scroll the layer lifts
-   the arch towards the middle of the screen while the tower zooms in on the arch
-   (transform-origin = the arch in the illustration), then fades into the archway frame. */
+/* Tower (Scene 1): bottom-centred, bleeding off the bottom edge. On scroll it zooms in
+   anchored to the bottom of the screen (it grows upwards and outwards, never lifting off
+   the bottom), then fades into the archway frame. */
 .hero__tower {
   position: absolute; inset: 0;
   mix-blend-mode: multiply;
   opacity: clamp(0, (1 - var(--pz)) * 2.5, 1);
-  translate: 0 calc(var(--pz) * var(--pz) * -36% * var(--zoom));
 }
 .hero__tower > video, .hero__tower > img {
   position: absolute; left: 0; right: 0; bottom: -2%;
-  margin-inline: auto;               /* centred without a transform, so scale has the arch as origin */
+  margin-inline: auto;               /* centred without a transform, so scale keeps its origin */
   height: 50%; width: auto; max-width: none;
-  transform-origin: 50% 78%;         /* the gatehouse arch */
+  transform-origin: 50% 100%;        /* bottom centre: stays on the bottom edge as it grows */
   scale: calc(1 + var(--pz) * var(--pz) * 1 * var(--zoom));   /* up to 2×; eases in, like flying forward */
 }
 .hero__tower-still { display: none; }

@@ -35,7 +35,7 @@ images/           photos, illustrations, logo/crest SVGs, badges, icons
 - **Mobile crops:** phones (under 768px) get portrait versions, `images/story/frame-N-mobile.webp` (900 × 1800, 1:2), through a `<picture>` `<source>`. Their editable masters are in `images/scrollytelling/mobile/` (`0002`–`0007`). The current ones are placeholder centre crops, upscaled from the wide art, so they're slightly soft. Recrop them at 900 × 1800 and regenerate the web copies.
 - **Loading:** only `frame-7` loads with the page, since it's also the no-JS fallback. The rest load from `data-src` once the page has finished loading.
 - **Stacking:** each frame fades in over the one before, which stays on underneath, so there's no dip to Oats between them. Frames fully covered by a later one are hidden.
-- **Zoom:** `--pz` (0–1) zooms the tower in on the arch (`transform-origin: 50% 78%`, up to 2×, easing in) and lifts it towards the middle of the screen. It fades into `frame-2` over the last 40% of the zoom.
+- **Zoom:** `--pz` (0–1) zooms the tower up to 2×, easing in. It's anchored to the bottom centre (`transform-origin: 50% 100%`), so it grows upwards and outwards without lifting off the bottom of the screen. It fades into `frame-2` over the last 40% of the zoom.
 - **Timing settings,** at the top of the hero story code in `js/site.js`:
   - `STORY_ZOOM_END` (0.12): the zoom takes the first 12% of the scroll.
   - `STORY_FRAMES_END` (0.78): the last frame is fully in by here. The frames share the scroll in between.
