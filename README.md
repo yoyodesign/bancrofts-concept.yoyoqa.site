@@ -214,3 +214,6 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
   - The fade-in is 0.3s.
 - **Fly-through frames:** they load as you scroll towards them: the frame showing plus `STORY_LOAD_AHEAD` (2) more. The first ones wait until the page has loaded or you start scrolling.
 - **11+ hero on touch screens:** where the browser supports scroll timelines (Safari 26, Chrome), the opening runs as a CSS scroll-driven animation (`animation-timeline: scroll(root)`, over the first 60vh). The browser keeps it in step with native scrolling. Other browsers, and desktop, use the JS `--hp` version. If you change `HERO_OPEN_DISTANCE`, change the `60vh` ranges to match.
+- **Fallback fonts:** `minion-fallback` (Times New Roman at 98.65%, italic at 96.66%) and `proxima-fallback` (Arial at 98.08%) are measured to match the brand fonts' widths. Lines wrap the same before and after Adobe Fonts arrives, so the page doesn't jump (within 1px on the 11+ page at 375px; Georgia moved it 20px).
+- **Parallax layers:** an image gets `will-change` only while its frame is on or near the screen (`.is-onscreen`, from the parallax IntersectionObserver), so phones aren't holding 15 large photo layers at once.
+- **`decoding="async"`:** removed again; it was suspected of leaving images unpainted on iOS.

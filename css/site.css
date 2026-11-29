@@ -5,6 +5,26 @@
    Fluid values interpolate between the two frames: 375px → 1600px viewport.
    ===================================================================== */
 
+/* Size-matched fallback fonts. Adobe Fonts loads after the page first draws, so text shows in
+   a system font first. Georgia is ~10% wider than Minion Pro, so lines rewrapped and the page
+   jumped when the brand font arrived. These local fonts are scaled to Minion Pro / Proxima
+   Nova widths (measured), so lines break in the same places and nothing moves on the swap. */
+@font-face {
+  font-family: "minion-fallback"; font-style: normal; font-weight: 400;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times");
+  size-adjust: 98.65%;
+}
+@font-face {
+  font-family: "minion-fallback"; font-style: italic; font-weight: 400;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times-Italic");
+  size-adjust: 96.66%;
+}
+@font-face {
+  font-family: "proxima-fallback"; font-style: normal; font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  size-adjust: 98.08%;
+}
+
 /* Lenis 1.3.27 base styles (was lenis.css from the CDN; inlined so the page waits on one fewer file) */
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
@@ -27,8 +47,8 @@ html.lenis, html.lenis body { height: auto; }
   --oats-30: rgba(244, 239, 230, 0.3);/* footer field border, separators */
 
   /* Fonts (Adobe Fonts kit abe8zlk) */
-  --serif: "minion-pro", Georgia, "Times New Roman", serif;
-  --sans: "proxima-nova", "Helvetica Neue", Arial, sans-serif;
+  --serif: "minion-pro", "minion-fallback", Georgia, serif;
+  --sans: "proxima-nova", "proxima-fallback", "Helvetica Neue", Arial, sans-serif;
 
   /* Type scale: mobile → desktop (Figma Mobile/* and Desktop/* text styles) */
   --fs-h1: clamp(38px, 30.04px + 2.1224vw, 64px);
@@ -1150,7 +1170,10 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
   width: 100%; height: 120%; max-width: none;
   object-fit: cover;
 }
-[data-parallax] > img { translate: 0 var(--py, 0px); will-change: translate; }
+[data-parallax] > img { translate: 0 var(--py, 0px); }
+/* Only frames on (or near) the screen get their own layer: dozens of permanent layers holding
+   large photos can exhaust a phone's graphics memory, and Safari then stops painting them. */
+[data-parallax].is-onscreen > img { will-change: translate; }
 
 /* Reduced motion (html.reduce-motion: footer toggle or device setting) */
 /* Touch screens: the same opening, played as a timed transition once the image reaches

@@ -439,6 +439,7 @@
       entries.forEach(function (e) {
         frames.get(e.target).forEach(function (f) {
           if (e.isIntersecting) onScreen.add(f); else onScreen.delete(f);
+          f.classList.toggle("is-onscreen", e.isIntersecting);
         });
       });
       queueParallax();
