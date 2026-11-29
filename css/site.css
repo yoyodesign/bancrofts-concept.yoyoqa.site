@@ -1335,7 +1335,7 @@ html.reduce-motion .page-head[data-hero-follow] { translate: none; }
 .promo__photo-frame { position: absolute; inset: 0; overflow: hidden; }
 .promo--photo .promo__backdrop::after {
   inset: 0 0 33.44% 0;
-  background: linear-gradient(to bottom, var(--royal-blue), rgba(44, 66, 85, 0));
+  background: linear-gradient(to bottom, #000000, rgba(0, 0, 0, 0));
 }
 .promo--photo .promo__content { color: var(--oats); }
 
