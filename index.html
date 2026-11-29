@@ -6,8 +6,11 @@
 <title>Bancroft's School – Homepage concept</title>
 <meta name="description" content="An independent, co-educational day school for ages 7 to 18 in Woodford Green, North East London.">
 <!-- Adobe Fonts kit: Minion Pro (serif) and Proxima Nova (sans) -->
+<!-- Connect to the font and script servers straight away, while the page is still loading -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://use.typekit.net/abe8zlk.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
 <!-- .reveal: hides things until js/site.js reveals them (only when JS runs, so nothing stays
      hidden without it). .reduce-motion: set here, before anything draws, from the footer's
      "Reduce site motion" choice (saved in this browser) or else the device setting. -->
@@ -20,9 +23,10 @@
     if (reduce) root.classList.add("reduce-motion");
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=77">
+<link rel="stylesheet" href="css/site.css?v=78">
 </head>
 <body id="top">
+<div class="header-strip" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to main content</a>
 
 <!-- ============================================================ Header -->
