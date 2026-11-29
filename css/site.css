@@ -1254,7 +1254,14 @@ html.reduce-motion [data-parallax]:not([data-parallax="soft"]) > img { translate
   padding: .2em .3em .14em;          /* .3em sides: an italic f's hook reaches well past its box */
   margin: -.2em -.3em -.14em;
 }
-.c__i { display: inline-block; }
+/* The letter's own box gets the same extra room: while a letter is moving, Safari draws it
+   on its own layer cut to the letter's box, so an italic f's hook stayed clipped until the
+   rise finished, then popped in */
+.c__i {
+  display: inline-block;
+  padding: .2em .3em .14em;
+  margin: -.2em -.3em -.14em;
+}
 
 /* Keep split headings hidden until JS has wrapped them (it waits for the fonts) */
 .reveal [data-split]:not(.is-split) { visibility: hidden; }
