@@ -34,6 +34,22 @@
     t.addEventListener("click", function () { setReduced(!motionReduced(), true); });
   });
 
+  /* ---------- Images fade in as they arrive ----------
+     Any image still downloading is hidden (.img-wait) and fades in once it has loaded
+     (.img-in), rather than popping in over its frame's backdrop colour. Uses filter rather
+     than opacity, so it never clashes with the reveals and swaps that use opacity. The
+     fly-through frames are left out (the scroll story fades those). */
+  document.querySelectorAll("img").forEach(function (img) {
+    if (img.complete || img.closest(".hero")) return;
+    img.classList.add("img-wait");
+    function done() {
+      img.classList.remove("img-wait");
+      if (!motionReduced()) img.classList.add("img-in");
+    }
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+
   /* ---------- Lenis smooth scrolling ----------
      Same setup as the Widgit concept (Lenis 1.3.27, lerp 0.1). Off with reduced motion;
      touch scrolling stays native. In-page links (e.g. "Visit us", "Back to top") glide to
@@ -593,7 +609,15 @@
     menu.classList.toggle("is-sub-open", !!btn);
   }
 
-  function openMenu() {
+  /* Focus: keyboard users are taken into the menu (first link, Back, and the Menu button on
+     closing). With a tap or click, focus goes to the menu panel itself instead, which shows no
+     outline – phones (Safari especially) would otherwise draw the focus ring on the link.
+     A click from the keyboard (Enter/Space) has e.detail 0. */
+  function moveFocus(el, keyboard) {
+    (keyboard ? el : menu).focus({ preventScroll: true });
+  }
+
+  function openMenu(keyboard) {
     clearTimeout(closeTimer);
     menu.classList.remove("is-closing");
     menu.hidden = false;
@@ -604,7 +628,7 @@
     void menu.offsetHeight;            // paint the closed state first so the opening plays
     menu.classList.add("is-open");
     if (motionReduced()) root.classList.add("header-on-blue"); else followEdge(700);
-    menu.querySelector(".menu__link").focus({ preventScroll: true });
+    moveFocus(menu.querySelector(".menu__link"), keyboard);
     clearTimeout(settleTimer);
     settleTimer = setTimeout(function () { menu.classList.add("is-settled"); },
       motionReduced() ? 0 : MENU_SETTLE_MS);
@@ -630,17 +654,18 @@
   }
 
   if (menu && toggle) {
-    toggle.addEventListener("click", function () {
-      if (menu.hidden || menu.classList.contains("is-closing")) openMenu(); else closeMenu(true);
+    toggle.addEventListener("click", function (e) {
+      const keyboard = e.detail === 0;
+      if (menu.hidden || menu.classList.contains("is-closing")) openMenu(keyboard); else closeMenu(keyboard);
     });
 
     sectionBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
         const isOpen = btn.getAttribute("aria-expanded") === "true";
         showSection(isOpen ? null : btn);
         // Small screens: the list has gone, so move focus to Back.
         if (!isOpen && !wide.matches) {
-          document.getElementById(btn.getAttribute("aria-controls")).querySelector(".menu__back").focus();
+          moveFocus(document.getElementById(btn.getAttribute("aria-controls")).querySelector(".menu__back"), e.detail === 0);
         }
       });
     });
@@ -656,7 +681,7 @@
       menu.classList.add("is-returning");
       clearTimeout(returnTimer);
       returnTimer = setTimeout(function () { menu.classList.remove("is-returning"); }, 900);
-      if (current) current.focus();
+      if (current) moveFocus(current, e.detail === 0);
     });
 
     document.addEventListener("keydown", function (e) {

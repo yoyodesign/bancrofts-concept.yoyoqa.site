@@ -169,3 +169,16 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Spacing:** sections are spaced at twice the usual section gap (`--space-xl` × 2, 384px on desktop).
 - **Smaller screens:** each section shows its own photo (`.text-media__item-media`) above its text, and the pinned stack is hidden.
 - **Photos:** the five are placeholders from the homepage until the real ones arrive. Replace them in both places, the pinned stack and each section.
+
+## Images (web versions)
+
+- **Where:** the pages use WebP copies in `images/web/`, named `name-800.webp` and `name-1600.webp`. Images narrower than 1600px keep their own width as the larger size. The original JPEGs stay in `images/` as masters.
+- **Sizes:** each `<img>` lists both in `srcset`, with `sizes="(max-width: 767px) 70vw, 60vw"`. The 70vw on phones is deliberately a little low, so phones pick the 800px file. That's about 2× sharpness on a 375px screen, which is plenty for photos.
+- **Replacing an image:** update the JPEG master, then regenerate its two WebP sizes. WebP at quality 74 is about 15–80KB each.
+- **Fade-in:** images still downloading are hidden (`.img-wait`) and fade in once loaded (`.img-in`), using `filter`, so they don't clash with reveals that use opacity. The fly-through frames are left out.
+- **Tower still:** `hero-tower` is `loading="lazy"`, so it only downloads when Reduce site motion shows it.
+
+## Menu focus
+
+- **Keyboard:** opening the menu from the keyboard moves focus to the first link (and to Back / the section button within sections).
+- **Tap or click:** focus goes to the menu panel itself (`#site-menu`, `tabindex="-1"`, no outline), so phones don't draw a focus ring on Admissions.
