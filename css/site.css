@@ -574,6 +574,7 @@ html.reduce-motion .site-header .nav-link { transition: none; }
   margin-inline: auto;               /* centred without a transform, so scale keeps its origin */
   height: 50%; width: auto; max-width: none;
   transform-origin: 50% 100%;        /* bottom centre: stays on the bottom edge as it grows */
+  scale: calc(1 + var(--pz) * var(--pz) * 1 * var(--zoom));   /* up to 2×; eases in, like flying forward */
 }
 /* Phones: the tower is wider than the screen, and auto margins can't centre an element
    wider than its box (it sticks to the left). Centre it with left 50% and translate
@@ -583,7 +584,6 @@ html.reduce-motion .site-header .nav-link { transition: none; }
     left: 50%; right: auto; margin-inline: 0;
     translate: -50% 0;
   }
-  scale: calc(1 + var(--pz) * var(--pz) * 1 * var(--zoom));   /* up to 2×; eases in, like flying forward */
 }
 .hero__tower-still { display: none; }
 html.reduce-motion .hero__tower-video { display: none; }
