@@ -543,7 +543,7 @@ html.reduce-motion .site-header .nav-link { transition: none; }
   object-position: 50% 50%;
   opacity: 0;
 }
-.hero__frame:last-child { opacity: 1; }   /* no-JS / Scene 3 */
+.hero__frame--last { opacity: 1; }   /* no-JS / Scene 3 */
 .hero__veil {
   position: absolute; inset: 0;
   background: var(--oats);

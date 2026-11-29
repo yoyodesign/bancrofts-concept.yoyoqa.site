@@ -32,6 +32,7 @@ images/           photos, illustrations, logo/crest SVGs, badges, icons
 
 - **Sequence:** the tower video plays as before. Scrolling then zooms into the gatehouse arch, which hands over to the archway illustration. Six illustrations then crossfade in order. The last one fades back under the Oats veil and Scene 3 (the entry points) plays in.
 - **Frames:** `images/story/frame-2.webp` to `frame-7.webp`, about 1.3MB in total. They're web versions, 1600px wide, of the originals in `images/scrollytelling/`. `0001` isn't used, because the tower video's end frame plays that part.
+- **Mobile crops:** phones (under 768px) get portrait versions, `images/story/frame-N-mobile.webp` (900 × 1800, 1:2), through a `<picture>` `<source>`. Their editable masters are in `images/scrollytelling/mobile/` (`0002`–`0007`). The current ones are placeholder centre crops, upscaled from the wide art, so they're slightly soft. Recrop them at 900 × 1800 and regenerate the web copies.
 - **Loading:** only `frame-7` loads with the page, since it's also the no-JS fallback. The rest load from `data-src` once the page has finished loading.
 - **Stacking:** each frame fades in over the one before, which stays on underneath, so there's no dip to Oats between them. Frames fully covered by a later one are hidden.
 - **Zoom:** `--pz` (0–1) zooms the tower in on the arch (`transform-origin: 50% 78%`, up to 2×, easing in) and lifts it towards the middle of the screen. It fades into `frame-2` over the last 40% of the zoom.

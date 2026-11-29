@@ -436,6 +436,9 @@
     // The frames load once the page has, so they don't hold up the first view
     function loadFrames() {
       frames.forEach(function (img) {
+        // the phone crop (<source>) first, so phones never fetch the wide one
+        const source = img.parentElement.querySelector("source[data-srcset]");
+        if (source) { source.srcset = source.dataset.srcset; source.removeAttribute("data-srcset"); }
         if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
       });
     }
