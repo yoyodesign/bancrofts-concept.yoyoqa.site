@@ -191,3 +191,13 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Landing partway down:** anything already above the screen (a reload or a link partway down the page) shows revealed straight away.
 - **Still follow the scroll both ways:** image parallax, the homepage hero story (including the Scene 3 reset) and the 11+ hero opening.
 - **Reload:** a page reload starts everything fresh.
+
+## Touch screens and loading
+
+- **Image reveal on touch screens** (`hover: none` and `pointer: coarse`, so phones and tablets): the page scrolls natively there, and scroll-linked JS runs slightly behind it, so a reveal that follows the scroll judders.
+  - Instead, `html.touch-reveal` is set and each image opens as a 1.1s CSS transition once its top passes `IMAGE_TRIGGER` (0.85).
+  - `data-reveal-delay` still staggers images side by side.
+  - Desktop keeps the scroll-linked reveal.
+- **Loading:** images in the page load straight away (no `loading="lazy"`). At the phone sizes, the whole 11+ page is about 330KB.
+  - Only images that are hidden on phones stay lazy: the menu card, the pinned text & media set (`data-i`) and the tower still.
+  - Safari starts lazy images very late, which showed as empty pastel frames.

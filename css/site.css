@@ -1121,6 +1121,14 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
 [data-parallax] > img { translate: 0 var(--py, 0px); will-change: translate; }
 
 /* Reduced motion (html.reduce-motion: footer toggle or device setting) */
+/* Touch screens: the same opening, played as a timed transition once the image reaches
+   IMAGE_TRIGGER (js/site.js), rather than following the scroll. data-reveal-delay staggers it. */
+html.touch-reveal.reveal [data-reveal] {
+  transition: clip-path 1.1s var(--ease-out) var(--reveal-delay, 0ms);
+}
+html.touch-reveal.reveal [data-reveal] > img {
+  transition: scale 1.1s var(--ease-out) var(--reveal-delay, 0ms), transform .6s var(--ease-out);
+}
 html.reduce-motion [data-reveal] { clip-path: none; }
 html.reduce-motion [data-reveal] > img { scale: 1; }
 html.reduce-motion [data-parallax]:not([data-parallax="soft"]) > img { translate: none; }

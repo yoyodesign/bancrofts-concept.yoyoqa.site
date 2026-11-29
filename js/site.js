@@ -82,11 +82,21 @@
   const IMAGE_START = 0.85;   // image starts opening
   const IMAGE_END = 0.35;     // image fully open (data-reveal-line on an image overrides this)
   const TEXT_TRIGGER = 0.8;   // headings: play once the top passes this line (not scroll-driven)
+  const IMAGE_TRIGGER = 0.85; // touch screens: images open (timed) once their top passes this line
+
+  /* Touch screens (phones, tablets): the page scrolls natively and scroll-linked JS runs a
+     little behind it, so a reveal that follows the scroll judders. There, images open on a
+     trigger instead (like the headings): CSS plays the opening (html.touch-reveal). */
+  const touchQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
+  function syncTouch() { document.documentElement.classList.toggle("touch-reveal", touchQuery.matches); }
+  syncTouch();
+  if (touchQuery.addEventListener) touchQuery.addEventListener("change", syncTouch);
 
   const revealEls = [...document.querySelectorAll("[data-reveal], [data-split], [data-fade]")];
   revealEls.forEach(function (el) {
     if (el.dataset.splitDelay) el.style.setProperty("--split-delay", el.dataset.splitDelay + "ms");
     if (el.dataset.fadeDelay) el.style.setProperty("--fade-delay", el.dataset.fadeDelay + "ms");
+    if (el.dataset.revealDelay) el.style.setProperty("--reveal-delay", el.dataset.revealDelay + "ms");
   });
   let revealQueued = false;
   function updateReveal() {
@@ -103,6 +113,14 @@
       if (!el.hasAttribute("data-reveal")) {
         const line = el.dataset.split === "load" ? 1 : TEXT_TRIGGER;
         if (still || r.top < vh * line) el.classList.add("is-revealed");
+        return;
+      }
+      // Touch screens: images open once, on a trigger (timed by the CSS)
+      if (touchQuery.matches) {
+        if (!el._rp && (still || r.top < vh * IMAGE_TRIGGER)) {
+          el._rp = 1;
+          el.style.setProperty("--rp", "1");
+        }
         return;
       }
       // Images are scroll-driven
