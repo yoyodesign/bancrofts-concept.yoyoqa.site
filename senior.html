@@ -24,16 +24,6 @@
     var reduce = saved ? saved === "on" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) root.classList.add("reduce-motion");
 
-    // .swipe-in: we arrived here by a link that brought the page-change cover down (js/site.js
-    // left a note in sessionStorage). The cover starts in place over this page and js/site.js
-    // draws it away once the page is ready. Only honoured for a few seconds, and never with
-    // reduced motion.
-    try {
-      var swiped = +sessionStorage.getItem("bancrofts-swipe");
-      sessionStorage.removeItem("bancrofts-swipe");
-      if (swiped && Date.now() - swiped < 8000 && !reduce) root.classList.add("swipe-in");
-    } catch (e) {}
-
     // .fonts-pending: the opening content of inner pages (heading, intro, hero image) waits,
     // hidden, until the brand fonts have loaded (max 1.5s), so it first appears in its final
     // layout rather than jumping when the fonts swap in. The fonts are usually cached after
@@ -51,14 +41,11 @@
     };
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=93">
+<link rel="stylesheet" href="css/site.css?v=92">
 </head>
 <body id="top">
 <div class="header-strip" aria-hidden="true"></div>
 <div class="chin-strip" aria-hidden="true"></div>
-<!-- Page-change cover: slides down over the page when you follow a link to another page,
-     then on the new page carries on down to reveal it. Behaviour in js/site.js. -->
-<div class="swipe" aria-hidden="true"><img class="swipe__crest" src="images/crest.svg" alt="" width="150" height="110"></div>
 <a class="skip" href="#main">Skip to main content</a>
 
 <!-- ============================================================ Header -->
@@ -559,6 +546,6 @@
 
 <!-- Smooth scrolling (same library and version as the Widgit concept) -->
 <script src="js/lenis.min.js"></script>   <!-- Lenis 1.3.27, self-hosted -->
-<script src="js/site.js?v=54"></script>
+<script src="js/site.js?v=53"></script>
 </body>
 </html>
