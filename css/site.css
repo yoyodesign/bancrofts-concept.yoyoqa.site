@@ -38,6 +38,7 @@ html.lenis, html.lenis body { height: auto; }
   /* Colours */
   --royal-blue: #2c4255;
   --gold: #b39863;
+  --deep-blue: #263746;                /* page-change cover (darker than Royal Blue, so it shows over the menu) */
   --oats: #f4efe6;
   --sky: #bccfe0;
   --sun-rise: #f2b79f;
@@ -1656,3 +1657,42 @@ html.fonts-pending .page-head, html.fonts-pending .large-media { opacity: 0; tra
 }
 .data-table td { padding: 16px 12px; }
 .data-table tbody tr:nth-child(even) td { background: rgba(179, 152, 99, 0.1); }
+
+/* ---------- Page-change cover ("swipe")
+   Leaving (.swipe-out): a Deep Blue cover slides down over the page, the gold crest settles
+   in the middle, then the next page loads. Arriving (.swipe-in, set by the <head> script):
+   the new page starts under the cover; js/site.js adds .swipe-reveal once it's ready and
+   the cover carries on down, off the bottom. Never with reduced motion. */
+.swipe {
+  position: fixed; inset: 0; z-index: 200;   /* above the menu and the header */
+  display: grid; place-items: center;
+  background: var(--deep-blue);
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.swipe__crest { width: 150px; height: auto; opacity: 0; translate: 0 8px; }
+
+.swipe-out .swipe {
+  visibility: visible; pointer-events: auto;   /* swallows clicks while it's leaving */
+  transform: none;
+  transition: transform .5s cubic-bezier(.76, 0, .24, 1);
+}
+.swipe-out .swipe__crest {
+  opacity: 1; translate: 0 0;
+  transition: opacity .35s .3s, translate .6s .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+html.swipe-in { background: var(--deep-blue); }   /* before the cover itself has drawn */
+.swipe-in .swipe {
+  visibility: visible; transform: none;
+  animation: swipe-failsafe .6s 4s forwards;      /* never left stuck if the script fails */
+}
+.swipe-in .swipe__crest { opacity: 1; translate: 0 0; }
+.swipe-in.swipe-reveal .swipe {
+  animation: none;
+  transform: translateY(100%);
+  transition: transform .6s .15s cubic-bezier(.76, 0, .24, 1);
+}
+.swipe-in.swipe-reveal .swipe__crest { opacity: 0; translate: 0 -8px; transition: opacity .25s, translate .25s; }
+@keyframes swipe-failsafe { to { transform: translateY(100%); visibility: hidden; } }

@@ -875,4 +875,57 @@
     }
     history.replaceState(null, "", toTop ? location.pathname + location.search : "#" + id);
   });
+
+  /* ---------- Page-change cover ("swipe")
+     Following a link to another page of the site: the cover slides down (SWIPE_IN_MS), a note
+     goes into sessionStorage, then we navigate. The new page's <head> script sees the note and
+     starts under the cover (.swipe-in); here we wait until that page is ready (brand fonts in,
+     HTML parsed; at most SWIPE_MAX_WAIT) and let the cover carry on down (.swipe-reveal).
+     Left alone: new-tab clicks, other sites, downloads, jump links and the current page.
+     Skipped entirely with reduced motion (a plain page change). */
+  const swipe = document.querySelector(".swipe");
+  const SWIPE_KEY = "bancrofts-swipe";
+  const SWIPE_IN_MS = 500;        // cover down (matches .swipe-out in site.css)
+  const SWIPE_OUT_MS = 800;       // cover away, delay included (matches .swipe-reveal)
+  const SWIPE_MAX_WAIT = 2500;    // reveal anyway after this long
+
+  if (swipe) {
+    if (root.classList.contains("swipe-in")) {
+      let revealed = false;
+      const reveal = function () {
+        if (revealed) return;
+        revealed = true;
+        requestAnimationFrame(function () {
+          root.classList.add("swipe-reveal");
+          setTimeout(function () { root.classList.remove("swipe-in", "swipe-reveal"); }, SWIPE_OUT_MS);
+        });
+      };
+      const ready = function () {
+        if (!root.classList.contains("fonts-pending") && document.readyState !== "loading") reveal();
+      };
+      new MutationObserver(ready).observe(root, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("DOMContentLoaded", ready);
+      ready();
+      setTimeout(reveal, SWIPE_MAX_WAIT);
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (motionReduced() || root.classList.contains("swipe-out")) return;
+      const link = e.target.closest("a[href]");
+      if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;   // same page / jump link
+      e.preventDefault();
+      try { sessionStorage.setItem(SWIPE_KEY, String(Date.now())); } catch (err) {}
+      root.classList.add("swipe-out");
+      setTimeout(function () { location.href = url.href; }, SWIPE_IN_MS);
+    });
+
+    // Back/forward can restore this page from memory with the cover still down: lift it.
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) root.classList.remove("swipe-out", "swipe-in", "swipe-reveal");
+    });
+  }
 })();
