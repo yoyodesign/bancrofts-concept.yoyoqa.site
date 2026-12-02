@@ -76,7 +76,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Oats on html AND body: the body then paints its own background, which the
    multiply-blended illustrations need to blend against (the root canvas doesn't count). */
 /* Smooth scrolling is handled by Lenis (js/site.js), so no CSS scroll-behavior here. */
-html { background: var(--oats); -webkit-text-size-adjust: 100%; }
+html { background: var(--oats); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }  /* no grey box on tap (iOS) */
 body {
   margin: 0;
   background: var(--oats);
