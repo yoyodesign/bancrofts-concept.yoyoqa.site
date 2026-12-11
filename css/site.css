@@ -1666,6 +1666,10 @@ html.fonts-pending .page-head, html.fonts-pending .large-media { opacity: 0; tra
    ====================================================================== */
 html.font-ivy { --serif: "ivyora-display", Georgia, serif; }
 
+/* Letter masks (split headings): IvyOra's tails (g, y, p, j) reach 0.28em below the baseline
+   but its taller line box leaves the mask only 0.08em + padding there, so give it more room. */
+.font-ivy .c, .font-ivy .c__i { padding-bottom: .26em; margin-bottom: -.26em; }
+
 /* No italics except the quotes */
 .font-ivy em { font-style: normal; }
 .font-ivy .quote blockquote { font-style: italic; }
