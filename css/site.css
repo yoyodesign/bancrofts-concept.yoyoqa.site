@@ -1683,6 +1683,8 @@ html.font-ivy { --serif: "ivyora-display", Georgia, serif; }
 /* Body copy and small print in Proxima Nova */
 .font-ivy .t-body, .font-ivy .data-table { font-family: var(--sans); line-height: 1.3; letter-spacing: -0.2px; }
 .font-ivy .t-small { font-family: var(--sans); }
+/* Results intro ("Year after year…"): body copy in Ivy, not the 24px lead */
+.font-ivy .ruled .t-lead { font: 16px/1.3 var(--sans); letter-spacing: -0.2px; }
 .font-ivy .footer-legal { font-size: 12px; }
 .font-ivy .motion-toggle { font: 12px/1.2 var(--sans); letter-spacing: -0.2px; }
 
