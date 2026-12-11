@@ -235,7 +235,7 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 
 ## Typeface switch (trial)
 
-A small "Aa  Minion | Ivy" pill sits at the bottom right of every page (and over the menu). Ivy puts `font-ivy` on `<html>`, set by the `<head>` script before the page draws and remembered in `localStorage` (`bancrofts-font`), so the choice carries across pages.
+A small "Minion | Ivy" pill sits at the bottom right of every page (and over the menu). Ivy puts `font-ivy` on `<html>`, set by the `<head>` script before the page draws and remembered in `localStorage` (`bancrofts-font`), so the choice carries across pages.
 
 Ivy (Figma "Desktop - Homepage v1 - Ivy Font"):
 - `--serif` becomes IvyOra Display, so headings, menu, footer links and quotes switch with it.
@@ -247,4 +247,4 @@ Ivy (Figma "Desktop - Homepage v1 - Ivy Font"):
 
 ## Tower style switch (trial, homepage)
 
-The bottom-right pill also has "Tower: Painted | Sketch" on the homepage. Sketch puts `tower-sketch` on `<html>` (set by the `<head>` script, remembered as `bancrofts-tower`): the painted video and still are hidden and the pencil sketch (`images/web/hero-tower-sketch-*.webp`, cropped from `images/style 04 - building 1.jpg` to the painting's 3:2 frame, centred on the gate) fades in instead. It's a little smaller than the painting (42% of the hero on phones, 55% from 768px, against 50% / 65%) and keeps the same bottom-centre zoom and crossfade into the archway.
+The bottom-right pill also has "Painted | Sketch" on the homepage. Sketch puts `tower-sketch` on `<html>` (set by the `<head>` script, remembered as `bancrofts-tower`): the painted video and still are hidden and the pencil sketch (`images/web/hero-tower-sketch-*.webp`, cropped from `images/style 04 - building 1.jpg` to the painting's 3:2 frame, centred on the gate) fades in instead. It's a little smaller than the painting (48% of the hero on phones, 63% from 768px, against 50% / 65%) and keeps the same bottom-centre zoom and crossfade into the archway.

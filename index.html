@@ -50,7 +50,7 @@
     };
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=100">
+<link rel="stylesheet" href="css/site.css?v=101">
 </head>
 <body id="top">
 <div class="header-strip" aria-hidden="true"></div>
@@ -539,15 +539,13 @@
 </footer>
 
 <!-- Trial switches: typeface (Minion Pro or IvyOra Display) and, on the homepage, the opening tower
-     (painted video or pencil sketch). Behaviour in js/site.js. -->
+     (painted or sketch). Behaviour in js/site.js. -->
 <div class="font-switch" role="group" aria-label="Typeface and tower style">
-  <span class="font-switch__aa" aria-hidden="true">Aa</span>
-  <button type="button" data-font="minion" aria-pressed="true">Minion</button>
-  <button type="button" data-font="ivy" aria-pressed="false">Ivy</button>
+  <button type="button" data-font="minion" aria-pressed="true" aria-label="Minion typeface">Minion</button>
+  <button type="button" data-font="ivy" aria-pressed="false" aria-label="Ivy typeface">Ivy</button>
   <span class="font-switch__sep" aria-hidden="true"></span>
-  <span class="font-switch__label" id="tower-switch-label">Tower</span>
-  <button type="button" data-tower="painted" aria-pressed="true" aria-describedby="tower-switch-label">Painted</button>
-  <button type="button" data-tower="sketch" aria-pressed="false" aria-describedby="tower-switch-label">Sketch</button>
+  <button type="button" data-tower="painted" aria-pressed="true" aria-label="Painted tower">Painted</button>
+  <button type="button" data-tower="sketch" aria-pressed="false" aria-label="Sketch tower">Sketch</button>
 </div>
 
 <!-- Smooth scrolling (same library and version as the Widgit concept) -->
