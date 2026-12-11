@@ -978,7 +978,7 @@ html.reduce-motion .timer--fill.is-running .timer__bar { animation-timing-functi
 .card__image img { width: 100%; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .card__image--cover img { height: 100%; object-fit: cover; }
 .card__image--contain img { width: 103%; max-width: none; margin-left: -3%; }
-.card__title { text-wrap: balance; }
+.card__title { text-wrap: balance; line-height: 1.2; }   /* news card titles: 120% (both fonts) */
 @media (hover: hover) {
   .card__link:hover .card__image img { transform: scale(1.03); }
   .card__link:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
