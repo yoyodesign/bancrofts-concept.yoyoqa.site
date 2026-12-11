@@ -34,6 +34,32 @@
     t.addEventListener("click", function () { setReduced(!motionReduced(), true); });
   });
 
+  /* ---------- Typeface switch (trial) ----------
+     The "Aa" pill flips html.font-ivy (set before the page draws by the <head> script) and
+     remembers the choice. Once the new fonts are in, a resize event lets everything that
+     measures text (timeline lines, quote heights, parallax) measure again. */
+  const FONT_KEY = "bancrofts-font";
+  const fontBtns = Array.from(document.querySelectorAll(".font-switch [data-font]"));
+  function showFont() {
+    const ivy = root.classList.contains("font-ivy");
+    fontBtns.forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.font === "ivy") === ivy)); });
+  }
+  fontBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      const ivy = b.dataset.font === "ivy";
+      if (ivy === root.classList.contains("font-ivy")) return;
+      root.classList.toggle("font-ivy", ivy);
+      try { localStorage.setItem(FONT_KEY, ivy ? "ivy" : "minion"); } catch (e) {}
+      showFont();
+      const serif = ivy ? "ivyora-display" : "minion-pro";
+      const ready = document.fonts && document.fonts.load
+        ? Promise.all([document.fonts.load("1em " + serif), document.fonts.load("italic 1em " + serif)])
+        : Promise.resolve();
+      ready.catch(function () {}).then(function () { window.dispatchEvent(new Event("resize")); });
+    });
+  });
+  showFont();
+
   /* ---------- Images fade in as they arrive ----------
      Any image still downloading is hidden (.img-wait) and fades in once it has loaded
      (.img-in), rather than popping in over its frame's backdrop colour. Uses filter rather

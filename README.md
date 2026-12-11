@@ -232,3 +232,15 @@ See "Menu animation" in `css/site.css` and the Menu code in `js/site.js`.
 - **Pausing:** it pauses on mouse hover, on keyboard focus (the carousel is a tab stop), off screen and in a background tab. On phones a tap doesn't pause it.
 - **Reduce site motion:** quotes show without the letter rise, and the bar fills in three steps.
 - **Settings:** `QUOTE_READ` and `QUOTE_FADE` are at the top of the carousel code in `js/site.js`.
+
+## Typeface switch (trial)
+
+A small "Aa  Minion | Ivy" pill sits at the bottom right of every page (and over the menu). Ivy puts `font-ivy` on `<html>`, set by the `<head>` script before the page draws and remembered in `localStorage` (`bancrofts-font`), so the choice carries across pages.
+
+Ivy (Figma "Desktop - Homepage v1 - Ivy Font"):
+- `--serif` becomes IvyOra Display, so headings, menu, footer links and quotes switch with it.
+- No italics in headings (`em` is upright); the quotes stay italic.
+- Serif letter spacing -0.5px (entry-point names -0.2px).
+- Body copy (`.t-body`, tables), small print and the motion switch move to Proxima Nova (body 16/1.3, -0.2px).
+- The welcome titles ("A welcome from our Head", "Learning Support") become eyebrows.
+- Mobile keeps the Minion sizes. All rules are in the "Ivy typeface" block at the end of `css/site.css`.

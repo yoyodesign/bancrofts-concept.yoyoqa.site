@@ -24,6 +24,12 @@
     var reduce = saved ? saved === "on" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) root.classList.add("reduce-motion");
 
+    // .font-ivy: the trial typeface (IvyOra Display + Proxima Nova), chosen with the "Aa"
+    // switch at the bottom right and remembered in this browser.
+    var ivy = false;
+    try { ivy = localStorage.getItem("bancrofts-font") === "ivy"; } catch (e) {}
+    if (ivy) root.classList.add("font-ivy");
+
     // .fonts-pending: the opening content of inner pages (heading, intro, hero image) waits,
     // hidden, until the brand fonts have loaded (max 1.5s), so it first appears in its final
     // layout rather than jumping when the fonts swap in. The fonts are usually cached after
@@ -33,15 +39,16 @@
     setTimeout(done, 1500);
     window.bancroftsFontsCss = function () {
       if (!document.fonts || !document.fonts.load) return done();
+      var serif = ivy ? "ivyora-display" : "minion-pro";
       Promise.all([
-        document.fonts.load("1em minion-pro"),
-        document.fonts.load("italic 1em minion-pro"),
+        document.fonts.load("1em " + serif),
+        document.fonts.load("italic 1em " + serif),
         document.fonts.load("1em proxima-nova")
       ]).then(done, done);
     };
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=94">
+<link rel="stylesheet" href="css/site.css?v=95">
 </head>
 <body id="top">
 <div class="header-strip" aria-hidden="true"></div>
@@ -527,8 +534,15 @@
   </div>
 </footer>
 
+<!-- Typeface switch (trial): Minion Pro or IvyOra Display. Behaviour in js/site.js. -->
+<div class="font-switch" role="group" aria-label="Typeface">
+  <span class="font-switch__aa" aria-hidden="true">Aa</span>
+  <button type="button" data-font="minion" aria-pressed="true">Minion</button>
+  <button type="button" data-font="ivy" aria-pressed="false">Ivy</button>
+</div>
+
 <!-- Smooth scrolling (same library and version as the Widgit concept) -->
 <script src="js/lenis.min.js"></script>   <!-- Lenis 1.3.27, self-hosted -->
-<script src="js/site.js?v=53"></script>
+<script src="js/site.js?v=55"></script>
 </body>
 </html>
