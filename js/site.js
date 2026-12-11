@@ -60,6 +60,24 @@
   });
   showFont();
 
+  /* Tower style (homepage, trial): html.tower-sketch swaps the painted tower for the pencil
+     sketch. Set before the page draws by the <head> script; remembered in this browser. */
+  const TOWER_KEY = "bancrofts-tower";
+  const towerBtns = Array.from(document.querySelectorAll(".font-switch [data-tower]"));
+  function showTower() {
+    const sketch = root.classList.contains("tower-sketch");
+    towerBtns.forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.tower === "sketch") === sketch)); });
+  }
+  towerBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      const sketch = b.dataset.tower === "sketch";
+      root.classList.toggle("tower-sketch", sketch);
+      try { localStorage.setItem(TOWER_KEY, sketch ? "sketch" : "painted"); } catch (e) {}
+      showTower();
+    });
+  });
+  showTower();
+
   /* ---------- Images fade in as they arrive ----------
      Any image still downloading is hidden (.img-wait) and fades in once it has loaded
      (.img-in), rather than popping in over its frame's backdrop colour. Uses filter rather

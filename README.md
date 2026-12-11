@@ -244,3 +244,7 @@ Ivy (Figma "Desktop - Homepage v1 - Ivy Font"):
 - Body copy (`.t-body`, tables), small print and the motion switch move to Proxima Nova (body 16/1.3, -0.2px).
 - The welcome titles ("A welcome from our Head", "Learning Support") become eyebrows.
 - Mobile keeps the Minion sizes. All rules are in the "Ivy typeface" block at the end of `css/site.css`.
+
+## Tower style switch (trial, homepage)
+
+The bottom-right pill also has "Tower: Painted | Sketch" on the homepage. Sketch puts `tower-sketch` on `<html>` (set by the `<head>` script, remembered as `bancrofts-tower`): the painted video and still are hidden and the pencil sketch (`images/web/hero-tower-sketch-*.webp`, cropped from `images/style 04 - building 1.jpg` to the painting's 3:2 frame, centred on the gate) fades in instead. It's a little smaller than the painting (42% of the hero on phones, 55% from 768px, against 50% / 65%) and keeps the same bottom-centre zoom and crossfade into the archway.

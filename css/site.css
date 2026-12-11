@@ -644,6 +644,14 @@ html.reduce-motion .site-header .nav-link { transition: none; }
 .hero__tower-still { display: none; }
 html.reduce-motion .hero__tower-video { display: none; }
 html.reduce-motion .hero__tower-still { display: block; }
+/* Trial: pencil sketch of the tower (html.tower-sketch). A still, so it fades in rather than
+   painting itself in; a little smaller than the painting so it doesn't overwhelm the heading.
+   Same bottom-centre position and zoom. */
+.hero__tower > img.hero__tower-sketch { display: none; height: 42%; }
+html.tower-sketch .hero__tower-video, html.tower-sketch .hero__tower-still { display: none; }
+html.tower-sketch .hero__tower > img.hero__tower-sketch { display: block; animation: sketch-in .6s ease-out both; }
+html.tower-sketch.reduce-motion .hero__tower > img.hero__tower-sketch { animation: none; }
+@keyframes sketch-in { from { opacity: 0; } }
 .hero__lead {
   position: absolute; left: 0; right: 0; top: 72px;
   display: flex; flex-direction: column; align-items: center; gap: 30px;
@@ -744,6 +752,7 @@ html.reduce-motion .entry[data-open] .entry__inner { clip-path: none; transition
     padding: 0 var(--gutter) 88px;  /* content sits a little above centre, as in Figma */
   }
   .hero__tower > video, .hero__tower > img { height: 65%; bottom: -5.4%; }
+  .hero__tower > img.hero__tower-sketch { height: 55%; }
   .hero__lead { top: 48px; gap: 32px; }
   .hero__lead-intro { max-width: 388px; }
 }
@@ -1714,5 +1723,7 @@ html.font-ivy { --serif: "ivyora-display", Georgia, serif; }
 }
 .font-switch button[aria-pressed="true"] { background: var(--royal-blue); color: var(--oats); }
 .font-switch button:focus-visible { outline-offset: 1px; }
+.font-switch__sep { width: 1px; height: 14px; margin-inline: 4px; background: var(--blue-50); }
+.font-switch__label { padding-inline: 4px 2px; opacity: .6; }
 .font-switch__aa { padding: 0 6px 0 8px; font: 14px/1 var(--serif); letter-spacing: 0; text-transform: none; }
 @media print { .font-switch { display: none; } }
