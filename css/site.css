@@ -180,7 +180,7 @@ img.img-in { animation: img-in .3s ease-out; }
 }
 
 /* ---------- Shared bits ---------- */
-.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 24px; }   /* heading → text */
 .stack--center { align-items: center; text-align: center; }
 
 /* Gold rules */
